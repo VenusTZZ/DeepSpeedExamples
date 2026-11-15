@@ -27,7 +27,7 @@ offloadable is an error.
 The scheduler smoke is CPU-safe:
 
 ```bash
-python benchmarks/pin_memory/saved_activation_offload/bench.py --smoke
+python benchmarks/cpu_offload/saved_activation_offload/bench.py --smoke
 ```
 
 The benchmark itself needs an accelerator (CUDA, or Ascend NPU through DeepSpeed's
@@ -36,10 +36,10 @@ validation:
 
 ```bash
 ulimit -l unlimited
-python benchmarks/pin_memory/saved_activation_offload/bench.py \
+python benchmarks/cpu_offload/saved_activation_offload/bench.py \
   --hidden 1024 --layers 8 --batch 1 --seq 2048
 
-python benchmarks/pin_memory/saved_activation_offload/bench.py \
+python benchmarks/cpu_offload/saved_activation_offload/bench.py \
   --hidden 1024 --layers 8 --batch 1 --seq 2048 --n-sweep
 ```
 
@@ -47,7 +47,7 @@ Published model runs use Qwen3 with checkpointing disabled, at the settings
 below (H200 blog row, seq 65536):
 
 ```bash
-python benchmarks/pin_memory/saved_activation_offload/bench.py \
+python benchmarks/cpu_offload/saved_activation_offload/bench.py \
   --model Qwen/Qwen3-8B --batch 1 --seq 65536 --offload-optimizer --act-mem-opt \
   --offload-tensors -1 --credits 1 --prefetch 2 --steps 10 --warmup 1 \
   --discover-calib-seqs 4096 8192 \
@@ -58,7 +58,7 @@ Bench defaults are `N=2`, `M=1`, `K=3`, one skipped final layer, 5 warmup steps,
 and 20 measured steps. They differ from the published settings (`N=1`, `M=2`,
 `K=-1`), so pass those explicitly. The normal driver runs fresh subprocesses in A/B/B/A
 order. `--n-sweep` runs `N={1,2,4}` with the same manifest. `ARMRESULT` and
-`DRIVERRESULT` lines use the shared pin-memory benchmark JSON helpers.
+`DRIVERRESULT` lines use the shared CPU offload benchmark JSON helpers.
 
 ## Arms and invariants
 
@@ -206,7 +206,7 @@ cd cuda && SEQ=8192 ./run.sh                  # shorter sequence
 Manual equivalent of the pinned parameters:
 
 ```bash
-python benchmarks/pin_memory/saved_activation_offload/bench.py \
+python benchmarks/cpu_offload/saved_activation_offload/bench.py \
     --model Qwen/Qwen3-8B --batch 1 --seq 65536 --offload-optimizer --act-mem-opt \
     --offload-tensors -1 --credits 1 --prefetch 2 --steps 10 --warmup 1 \
     --discover-calib-seqs 4096 8192 --manifest-out qwen3-8b-seq65536-manifest.json
@@ -261,7 +261,7 @@ seqlen.
 # main dataset: unlimited offload coverage per layer (k = -1)
 for SEQ in 8192 16384 32768 65536; do
   CALIB=(); [ "$SEQ" -ge 32768 ] && CALIB=(--discover-calib-seqs 4096 8192)
-  python benchmarks/pin_memory/saved_activation_offload/bench.py \
+  python benchmarks/cpu_offload/saved_activation_offload/bench.py \
     --model Qwen/Qwen3-8B --batch 1 --seq "$SEQ" --offload-tensors -1 \
     --offload-optimizer --act-mem-opt --steps 10 --warmup 1 \
     --manifest-out "/tmp/saved-activation-widened-scope-seq${SEQ}.json" "${CALIB[@]}"
@@ -272,7 +272,7 @@ done
 # always-resident instead of being offloaded)
 for SEQ in 8192 16384 32768 65536; do
   CALIB=(); [ "$SEQ" -ge 32768 ] && CALIB=(--discover-calib-seqs 4096 8192)
-  python benchmarks/pin_memory/saved_activation_offload/bench.py \
+  python benchmarks/cpu_offload/saved_activation_offload/bench.py \
     --model Qwen/Qwen3-8B --batch 1 --seq "$SEQ" --offload-tensors 1 \
     --offload-optimizer --act-mem-opt --steps 10 --warmup 1 \
     --manifest-out "/tmp/saved-activation-widened-scope-k1-seq${SEQ}.json" "${CALIB[@]}"
@@ -283,7 +283,7 @@ done
 # staging buffer (fwd_max_held_bytes/peak HBM), independent of k
 for SEQ in 8192 16384 32768 65536; do
   CALIB=(); [ "$SEQ" -ge 32768 ] && CALIB=(--discover-calib-seqs 4096 8192)
-  python benchmarks/pin_memory/saved_activation_offload/bench.py \
+  python benchmarks/cpu_offload/saved_activation_offload/bench.py \
     --model Qwen/Qwen3-8B --batch 1 --seq "$SEQ" --offload-tensors -1 --credits 1 \
     --offload-optimizer --act-mem-opt --steps 10 --warmup 1 \
     --manifest-out "/tmp/saved-activation-widened-scope-credits1-seq${SEQ}.json" "${CALIB[@]}"
@@ -296,7 +296,7 @@ the speed/offload-traffic/peak-HBM comparison, same seqlens:
 ```bash
 for SEQ in 8192 16384 32768 65536; do
   for PIN in 0 1; do
-    python benchmarks/pin_memory/activation_offload/bench.py \
+    python benchmarks/cpu_offload/activation_offload/bench.py \
       --model Qwen/Qwen3-8B --batch 1 --seq "$SEQ" --offload-optimizer \
       --act-mem-opt --pin "$PIN" --steps 10 --warmup 1
   done

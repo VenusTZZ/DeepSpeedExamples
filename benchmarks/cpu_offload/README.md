@@ -1,6 +1,6 @@
-# Pinned-memory experiments
+# CPU offload experiments
 
-Harnesses for pin vs pageable host memory on CPU offload, and the companion reference for the
+Harnesses for pinned memory, NUMA placement, and CPU threads in CPU offload, and the companion reference for the
 DeepSpeed blog "Efficient CPU Offload: Pinned Memory, NUMA Placement, and CPU Threads". The blog
 reports what each setting buys; this page says how to set it, describes the setup and method, and
 lists the commands behind every published result. Each subdirectory is one experiment. Shared

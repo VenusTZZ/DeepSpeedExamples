@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # DeepSpeed Team
-"""Shared helpers for pin_memory experiment drivers (subprocess arms, JSON lines)."""
+"""Shared helpers for CPU offload experiment drivers (subprocess arms, JSON lines)."""
 
 from __future__ import annotations
 
