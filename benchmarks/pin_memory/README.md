@@ -1,10 +1,154 @@
 # Pinned-memory experiments
 
-Harnesses for pin vs pageable host memory on CPU offload. Each subdirectory is
-one experiment. Shared subprocess/JSON helpers live in `common.py`.
+Harnesses for pin vs pageable host memory on CPU offload, and the companion reference for the
+DeepSpeed blog "Efficient CPU Offload: Pinned Memory, NUMA Placement, and CPU Threads". The blog
+reports what each setting buys; this page says how to set it, describes the setup and method, and
+lists the commands behind every published result. Each subdirectory is one experiment. Shared
+subprocess/JSON helpers live in `common.py`.
 
 Native backends `mlock` host memory: raise `RLIMIT_MEMLOCK` (`ulimit -l`) or
 run as root for multi-GB models.
+
+## Applying the settings
+
+The three host-side settings are pinning, NUMA placement, and CPU threads. Set them together.
+
+### Pinning
+
+**Model-tensor offload** is ZeRO CPU offload, with a pin switch for each offloaded state. Both default to `true`:
+
+```json
+"zero_optimization": {
+  "stage": 3,
+  "offload_param": {"device": "cpu", "pin_memory": true},
+  "offload_optimizer": {"device": "cpu", "pin_memory": true}
+}
+```
+
+**Activation checkpoint offload** has two pinned paths. For Hugging Face models with non-reentrant
+gradient checkpointing (`use_reentrant=False`), DeepSpeed's `CheckpointHiddenStatesOffload` hook
+offloads the checkpointed hidden-state inputs asynchronously into a pool of pinned host buffers:
+
+```python
+from deepspeed.runtime.activation_checkpointing.offload_activations import (
+    get_checkpoint_hidden_states_offloading_ctx_manager)
+
+model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+offload = get_checkpoint_hidden_states_offloading_ctx_manager(use_pin_memory=True)
+with offload:
+    loss = model(**batch).loss
+    loss.backward()
+```
+
+The backward pass must run inside the same context as the forward pass. `use_pin_memory` (default
+`True`) is the pin switch for the activation pool. DeepSpeed's own checkpointing API offloads
+checkpoint inputs when `activation_checkpointing.cpu_checkpointing` is `true`; without
+`partition_activations` it uses the same asynchronous engine and pinned pool, and with it, blocking
+copies.
+
+**Saved-activation offload** has no DeepSpeed configuration field; `saved_activation_offload/` is a
+benchmark built on the same hooks.
+
+`offload_*.pin_memory` and `use_pin_memory` are independent: they decide *whether* to pin.
+`DS_PIN_MEMORY_BACKEND` decides *how*:
+
+- **Torch** (default) uses PyTorch's pinned allocator. It rounds each request up to a power of two
+  and keeps freed blocks locked in its cache, so a 5 GiB request locks 8 GiB.
+- **Native** (`DS_PIN_MEMORY_BACKEND=native`) locks exactly the requested size, then registers it with
+  the device where a hook exists (CUDA, Ascend, SUPA; not yet XPU). `unpin_memory()` releases it at
+  once. `DS_PIN_MEMORY_REGISTER_DEVICE=0` leaves memory locked but unregistered, which copies at
+  pageable speed. The caller must make sure pending copies finish before unpinning. Native also
+  works on CPU-only hosts.
+
+Once registered, the two backends copy at the same rate on CUDA. Choose native for host footprint
+when locked memory is tight; on XPU use Torch, because native would be locked but unregistered.
+Code that manages its own host buffers can call `get_accelerator().pin_memory()`, `pin_empty()`,
+`pin_empty_like()`, `unpin_memory()`, and `is_pinned()`, which route to the active backend.
+
+Pinned pages cannot be swapped out, and the locked total is capped by `ulimit -l`. Turn pinning off
+only when the job cannot lock enough host memory for its offloaded buffers, after first trying the
+native backend.
+
+### NUMA placement and CPU threads
+
+Placement and threads are set when the job launches:
+
+- **`deepspeed --bind_cores_to_rank`** gives each local rank its own block of cores, binds memory to
+  their node (`numactl -m <node>`), and sets `OMP_NUM_THREADS` to the number of cores it gave the
+  rank. It hands out cores by local rank order, not by accelerator, so it binds correctly only when
+  that order lines up with the accelerators' NUMA nodes (check with `nvidia-smi topo -m`). Memory is
+  bound only when a rank's cores sit in one node, and the binding is strict, so a rank cannot spill
+  to the other node. With one process on a multi-socket host, pass `--bind_core_list` with the
+  accelerator node's physical cores (for example `--num_gpus=1 --bind_cores_to_rank --bind_core_list=0-47`);
+  otherwise the process gets every core and no memory binding.
+- **`torchrun --numa-binding=node`** sets CPU affinity only. It sets no memory policy, so pageable
+  copies stay slow and automatic NUMA balancing stays on. torchrun also sets `OMP_NUM_THREADS=1` for
+  every rank unless you override it; with optimizer offload, set it to the cores each rank owns.
+- **`numactl --cpunodebind=<node> --preferred=<node>`**, per process or per rank, binds CPU threads
+  and prefers that node's memory. Set `OMP_NUM_THREADS` yourself. On the H200, DeepSpeed's launcher
+  matched it within 3% of step time on every training workload.
+
+With pinned memory and threads set, binding cores was enough on the H200; with pageable memory,
+bind memory too.
+
+### Across the PyTorch ecosystem
+
+| Framework | Pinning | NUMA placement | Per-rank CPU threads |
+|-----------|---------|----------------|----------------------|
+| DeepSpeed | its own `native` backend, or PyTorch's (`DS_PIN_MEMORY_BACKEND`) | `deepspeed --bind_cores_to_rank`: cores and memory per rank | set from the core binding |
+| PyTorch, including FSDP | PyTorch's caching host allocator (`pin_memory()`, `pin_memory=True`; FSDP's `CPUOffloadPolicy(pin_memory=True)`) | `torchrun --numa-binding`: CPU affinity only | `OMP_NUM_THREADS=1` per rank unless you set it |
+| Hugging Face Transformers and Accelerate | PyTorch's (`dataloader_pin_memory`); offload is delegated to DeepSpeed or FSDP | `accelerate launch --enable_cpu_affinity`: GPU-aware CPU affinity, no memory policy | `--num_cpu_threads_per_process`, 1 by default for GPU runs |
+| Megatron-LM, with Transformer Engine | PyTorch's (optimizer offload pins gradients and parameters by default; Transformer Engine's activation offload always pins) | none; left to the launcher | inherited from the launcher |
+
+`torch.autograd.graph.save_on_cpu()` is PyTorch's own saved-activation offload; its `pin_memory`
+argument defaults to `False`.
+
+### What did not help
+
+With placement fixed, 2 MiB host pages changed any H200 step time by at most 4%. Compare page sizes
+only under a binding that sets a memory policy (DeepSpeed's launcher or `numactl`), because automatic
+NUMA balancing otherwise makes huge pages look faster. The Ascend driver may behave differently; see
+the page-size guidance in the measurements below.
+
+## Setup used for the blog
+
+All end-to-end runs use Hugging Face models built from their configs with random weights, batch 1,
+bf16: Qwen3 (dense) and Qwen3.5 (linear-attention and full-attention layers interleaved).
+
+| | NVIDIA H200 | Ascend 910B4 | Intel Arc Pro B60 |
+|--|-------------|--------------|-------------------|
+| Devices | 1 GPU of 8; all 8 for multi-device | 1 NPU (multi-device pending) | pending |
+| Device memory | 141 GB HBM3e | 29.5 GiB usable (32 GiB physical) | 24 GB |
+| Host CPU | 2× Xeon 8488C, 192 CPUs, 2 NUMA nodes | Kunpeng-920, 42-core container quota | pending |
+| Host–device link | PCIe Gen5 | PCIe | PCIe |
+| Software | PyTorch 2.14.0+cu130, Transformers 5.16.0.dev0, flash-attn 2.8.3, Liger kernel 0.8.4 | PyTorch with `torch_npu` | PyTorch `xpu` (2.8+) |
+| DeepSpeed | upstream `581ac41` | pending | pending |
+| `ulimit -l` | unlimited | pending | pending |
+| `kernel.numa_balancing` | 1 | pending | pending |
+| Models | Qwen3-8B, Qwen3.5-9B; Qwen3-32B, Qwen3.5-27B for multi-device optimizer offload | Qwen3-4B, Qwen3.5-4B | pending |
+
+Host RAM, not device memory, is often the limit for model-tensor offload. On the H200, Qwen3-8B with
+`zero.Init` kept 137 GB of offloaded state in host memory. Without `zero.Init`, plan on about 27 bytes
+of host memory per parameter.
+
+## Method
+
+The pinned arm uses DeepSpeed's native backend with device registration on CUDA and Ascend (except
+the Ascend activation checkpoint rows, which use PyTorch's NPU pinned allocator); XPU uses PyTorch's
+pinned allocator. The pageable arm sets `pin_memory` to `false`. Each arm runs in a fresh process,
+for at least 10 steps.
+
+- **Write host buffers before timing.** A never-written buffer maps to the kernel's shared zero page,
+  which inflates pageable bandwidth (20.8 GB/s instead of 10.1 GB/s host to device on the H200).
+- **Change one setting at a time.** Placement and thread comparisons run every arm in one job, with
+  pinning on and off.
+- **Measure pinning against a bound baseline.** Published H200 speedups are launched with DeepSpeed's
+  launcher binding; unbound launches, including torchrun's core-only binding, inflate the pin
+  speedup. Per-process `numactl` matched the launcher within 1% on every single-device ratio. Three
+  supporting H200 results predate the launcher reruns and were bound with `numactl`: the copy rate of
+  locked but unregistered memory, the 4 KiB versus 2 MiB page comparison, and the tie between the
+  Torch and native backends.
+- **Compare within one machine, one page size, and one placement.**
 
 ## NUMA balancing
 
@@ -41,37 +185,91 @@ per-step/per-phase faults, CPU time and NUMA counters (`StepProbe` in `common.py
 
 `zero3_offload_bench.py` at this directory root still runs **model-tensor ZeRO-3** (same flags as before).
 
-## Blog rows
+## Reproducing the blog results
 
-The commands behind the published H200 rows, each run bound to the GPU's NUMA node
-(`$BIND` as above). Several bench defaults differ from these settings, so pass the
-flags explicitly. Substitute `--model Qwen/Qwen3.5-9B` for the Qwen3.5 rows; that needs
-a transformers release that registers `qwen3_5`, plus `flash-linear-attention` and
-`causal-conv1d`, without which the linear-attention layers fall back to a much slower path.
+Each command runs the pinned and pageable arms in separate processes, or one arm per command where
+noted. Run them from this directory. The single-device commands below bind with per-process
+`numactl`, which matched DeepSpeed's launcher binding (used for the published rows) within 1%.
+Several bench defaults differ from these settings, so pass the flags explicitly.
 
 ```bash
+N=$(cat /sys/bus/pci/devices/<gpu BDF>/numa_node)
 BIND="numactl --cpunodebind=$N --preferred=$N"
 
-# Model-tensor offload (ZeRO-3 param + optimizer)
+# --- Single accelerator ---
+
+# Model-tensor offload
 $BIND python model_tensor_offload/bench.py --model Qwen/Qwen3-8B --batch 1 --seq 4096 --steps 10
 
-# Activation checkpoint workload (ZeRO-2 CPU AdamW + Liger fused linear CE + TiledMLP)
-$BIND python activation_offload/bench.py --model Qwen/Qwen3-8B --offload-optimizer --act-mem-opt \
-  --batch 1 --seq 65536 --steps 10 --warmup 1
+# Activation checkpoint offload (one arm per command; --no-act_pin_memory --no-opt_pin_memory for pageable)
+DS_PIN_MEMORY_BACKEND=native $BIND python activation_offload/bench_8gpu.py --nproc 1 --zero2_offload --cpu_optimizer AdamW \
+  --fused_ce --tiled_mlp_shards 4 --model_name Qwen/Qwen3-8B --mbs 1 --gas 1 --modes ds_async --seqlens 262144 \
+  --packed_seq --pack_lens $(python -c "print(','.join(['4096'] * 64))") --packed_tiled_remat_budget 0 \
+  --warmup 1 --iters 10 --act_pin_memory --opt_pin_memory
 
-# Saved-activation offload (no remat)
+# Saved-activation offload
 $BIND python saved_activation_offload/bench.py --model Qwen/Qwen3-8B --offload-optimizer --act-mem-opt \
   --offload-tensors -1 --credits 1 --prefetch 2 --batch 1 --seq 65536 --steps 10 --warmup 1 \
   --discover-calib-seqs 4096 8192
 
-# H2D/D2H (add --skip-native-register on XPU)
+# Copy bandwidth (add --skip-native-register on XPU)
 $BIND python h2d_d2h/bench.py
+
+# --- Multiple accelerators (8×H200 shown) ---
+
+# Optimizer offload (Qwen3-32B, Qwen3.5-27B). One arm per command (--no-opt_pin_memory for pageable).
+# --numa_bind ds_bind_cores launches with deepspeed --bind_cores_to_rank.
+DS_PIN_MEMORY_BACKEND=native python activation_offload/bench_8gpu.py --nproc 8 --zero2_offload --cpu_optimizer AdamW \
+  --fused_ce --tiled_mlp_shards 4 --model_name Qwen/Qwen3-32B --mbs 1 --gas 1 --modes gc --seqlens 4096 \
+  --packed_seq --pack_lens 4096 --packed_tiled_remat_budget 0 --warmup 1 --iters 10 --opt_pin_memory \
+  --numa_bind ds_bind_cores
+
+# Activation checkpoint offload, optimizer on the GPU (capacity and 256K rows).
+# One arm per command (use --no-act_pin_memory for pageable).
+python activation_offload/bench_8gpu.py --nproc 8 --zero2 --fused_ce --tiled_mlp_shards 4 \
+  --model_name Qwen/Qwen3-8B --mbs 1 --gas 1 --modes ds_async --seqlens 262144 --packed_seq \
+  --pack_lens $(python -c "print(','.join(['4096'] * 64))") --packed_tiled_remat_budget 0 \
+  --warmup 1 --iters 10 --act_pin_memory --numa_bind ds_bind_cores
+
+# Saved-activation offload, optimizer on the GPU (capacity and 16K rows).
+# 1) Prepare manifests once, single process (forward-only discovery):
+python saved_activation_offload/bench.py --model Qwen/Qwen3-8B --act-mem-opt --offload-tensors -1 --credits 1 \
+  --prefetch 2 --batch 1 --offload-optimizer --discover-calib-seqs 4096 8192 \
+  --manifest-out man-{seq}.json --prepare-seqs 16384
+# 2) One arm per command (--pin 0 for pageable), under DeepSpeed's launcher binding:
+deepspeed --num_gpus=8 --bind_cores_to_rank --no_local_rank \
+  saved_activation_offload/bench.py --model Qwen/Qwen3-8B --act-mem-opt --offload-tensors -1 --credits 1 \
+  --prefetch 2 --batch 1 --zero2-gpu --mode offload --seq 16384 --steps 10 --warmup 1 \
+  --manifest-out man-16384.json --pin 1
+
+# Copy bandwidth with all 8 GPUs copying (also run --arm pageable --iters 800)
+deepspeed --num_gpus=8 --bind_cores_to_rank --no_local_rank h2d_d2h/bench.py \
+  --arm native-registered --sizes-mib 256 --warmup 20 --iters 4000
 ```
 
-`activation_offload/cuda/run.sh` and `saved_activation_offload/cuda/run.sh` run the same
-activation and saved-activation rows with the binding applied (`MODEL=` and `SEQ=` override).
-The `npu/run.sh` scripts run the Ascend 910B4 rows (Qwen3-4B; set `NUMA_NODE=<n>`).
-Remaining rows are tracked in [`PUBLISH_TRACKER.md`](PUBLISH_TRACKER.md).
+For the placement and thread rows of optimizer offload and activation checkpoint offload, rerun the
+multi-device commands with `--numa_bind` set to `none` (unbound, the default), `torchrun_node`
+(torchrun's `--numa-binding=node`), `node` (`numactl` per rank, reference only), or `ds_bind_cores`
+(`deepspeed --bind_cores_to_rank`), and set `OMP_NUM_THREADS` explicitly except under `ds_bind_cores`.
+For saved-activation offload and copies, change the launcher around the same command: `torchrun
+--standalone --nproc_per_node=8` for unbound, add `--numa-binding=node` for torchrun's binding.
+
+For Qwen3.5, substitute `--model Qwen/Qwen3.5-9B` (or `--model_name`); it needs a Transformers release
+that registers `qwen3_5`, plus the `flash-linear-attention` and `causal-conv1d` packages, without which
+the linear-attention layers silently fall back to a much slower path. The `cuda/run.sh` launchers for
+the activation checkpoint and saved-activation workloads apply the binding (`MODEL=` and `SEQ=`
+override the model and length), and the `npu/run.sh` launchers run the Ascend rows (set
+`NUMA_NODE=<n>`). Remaining rows are tracked in [`PUBLISH_TRACKER.md`](PUBLISH_TRACKER.md).
+
+`--act-mem-opt` enables Liger fused linear cross-entropy and TiledMLP (Liger kernel 0.8.4 or later for
+Qwen3.5). Pass `--prefetch 2`, `--credits 1`, and `--offload-tensors -1` explicitly: the benchmark's
+defaults (`1`, `2`, and `3`) differ from the published settings. `--discover-calib-seqs` extrapolates
+the offload plan from two short calibration runs, which keeps discovery itself from running out of
+memory at 32K and longer. On the H200, the saved-activation settings were chosen by measurement:
+offloading only the MLP left attention activations resident and ran out of memory at 16K; capping
+tensors per layer raised peak memory; holding one layer instead of two cut peak memory 8–10% at
+32K–64K with step time within ±2.3%; prefetching one layer instead of two saved 22% more memory at 64K
+but slowed the pinned step by 12%.
 
 ## Model-tensor arms
 
