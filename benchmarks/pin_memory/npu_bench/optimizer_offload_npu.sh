@@ -31,7 +31,7 @@ esac
 ascend_multi_env
 export OMP_NUM_THREADS="$OMP"
 cd "$BENCH_DIR"
-cmd=("$ASCEND_PY" activation_offload/bench_8gpu.py --nproc 8
+cmd=("$ASCEND_PY" activation_offload/bench_8gpu_npu.py --nproc 8
      --numa_bind "$NUMA_BIND" --zero2_offload --cpu_optimizer AdamW
      --fused_ce --tiled_mlp_shards 4 --model_name "$MODEL"
      --mbs 1 --gas 1 --modes gc --seqlens "$SEQ" --warmup 1 --iters 10)

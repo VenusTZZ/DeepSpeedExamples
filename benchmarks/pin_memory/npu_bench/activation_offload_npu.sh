@@ -2,7 +2,7 @@
 # Blog rows: Activation checkpoint offload, Ascend 910B3.
 #
 # Single device (SINGLE=1, default), 64K tokens, pinned-vs-pageable:
-#   Qwen3-4B    packed 4K (16x4096), ds_async, native pin, numactl -m "$SINGLE_NODE" -C "$SINGLE_CORES"
+#   Qwen3-4B    64K packed 4K (16x4096), ds_async, native pin, numactl -m "$SINGLE_NODE" -C "$SINGLE_CORES"
 #   Qwen3.5-4B  dense 64K, hf_offload, native pin, numactl -m "$SINGLE_NODE" -C "$SINGLE_CORES"
 # Multi device (MULTI=1), GPU Adam, ARM=untuned|numa|pin_unbound|all:
 #   Qwen3-4B    64K packed 4K (16x4096), ds_async, native pin
@@ -27,7 +27,7 @@ if [ "$MULTI" = 0 ]; then
     if [ "$FAMILY" = qwen3 ]; then
         SEQ="${SEQ:-65536}"
         PACK_LENS="$("$ASCEND_PY" -c 'print(",".join(["4096"] * 16))')"
-        cmd=(numactl -m "$SINGLE_NODE" -C "$SINGLE_CORES" "$ASCEND_PY" activation_offload/bench_8gpu.py
+        cmd=(numactl -m "$SINGLE_NODE" -C "$SINGLE_CORES" "$ASCEND_PY" activation_offload/bench_8gpu_npu.py
              --nproc 1 --numa_bind none --zero2_offload --cpu_optimizer AdamW
              --fused_ce --tiled_mlp_shards 4 --model_name "$MODEL"
              --mbs 1 --gas 1 --modes ds_async --seqlens "$SEQ"
@@ -40,7 +40,7 @@ if [ "$MULTI" = 0 ]; then
         fi
     else
         SEQ="${SEQ:-65536}"
-        cmd=(numactl -m "$SINGLE_NODE" -C "$SINGLE_CORES" "$ASCEND_PY" activation_offload/bench.py
+        cmd=(numactl -m "$SINGLE_NODE" -C "$SINGLE_CORES" "$ASCEND_PY" activation_offload/bench_npu.py
              --model "$MODEL" --batch 1 --seq "$SEQ" --steps 10 --warmup 1
              --offload-optimizer --act-mem-opt --pin "$PIN")
     fi
@@ -70,7 +70,7 @@ fi
 ascend_multi_env
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
 cd "$BENCH_DIR"
-cmd=("$ASCEND_PY" activation_offload/bench_8gpu.py --nproc 8
+cmd=("$ASCEND_PY" activation_offload/bench_8gpu_npu.py --nproc 8
      --numa_bind "$NUMA_BIND" --zero2 --fused_ce --tiled_mlp_shards 4
      --model_name "$MODEL" --mbs 1 --gas 1 --modes "$MODE" --seqlens "$SEQ"
      "${PACKED[@]+"${PACKED[@]}"}" --warmup 1 --iters 10)

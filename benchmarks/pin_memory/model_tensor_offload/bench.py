@@ -36,6 +36,8 @@ def parse_args():
     parser.add_argument("--steps", type=int, default=4)
     parser.add_argument("--warmup", type=int, default=2)
     parser.add_argument("--zero-stage", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--no-offload", action="store_true",
+                        help="control: ZeRO stage 0 with no CPU offload (full model/state on device)")
     parser.add_argument("--pin", type=int, default=None, help="internal: offload pin_memory 0/1")
     parser.add_argument("--register", type=int, default=None, help="internal: DS_PIN_MEMORY_REGISTER_DEVICE")
     parser.add_argument("--ablate-register", action="store_true")
@@ -72,7 +74,9 @@ def _build_synthetic(hidden, layers):
     return Net(hidden, layers), 32000
 
 
-def _zero_config(stage, pin):
+def _zero_config(stage, pin, no_offload=False):
+    if no_offload:
+        return {"stage": 0}
     offload_optimizer = {"device": "cpu", "pin_memory": bool(pin)}
     cfg = {"stage": stage, "offload_optimizer": offload_optimizer}
     if stage == 3:
@@ -116,7 +120,7 @@ def run_arm(args):
                 "lr": 1e-4
             }
         },
-        "zero_optimization": _zero_config(args.zero_stage, args.pin),
+        "zero_optimization": _zero_config(args.zero_stage, args.pin, args.no_offload),
     }
 
     engine, _, _, _ = deepspeed.initialize(model=model, config=ds_config)
@@ -178,6 +182,8 @@ def _passthrough(args):
     ]
     if args.model:
         extra.extend(["--model", args.model])
+    if args.no_offload:
+        extra.append("--no-offload")
     return extra
 
 

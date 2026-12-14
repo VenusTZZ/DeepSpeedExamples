@@ -39,11 +39,6 @@ import sys
 import threading
 import time
 
-if os.environ.get("DS_NPU_COMPAT") == "1":
-    from npu_compat import patch as _patch_npu_compat
-
-    _patch_npu_compat()
-
 MODES = ("gc", "dss", "hf_offload", "hf_prefetch", "ds_async", "ds_async_prefetch", "ds_blocking", "hf_gc_offload")
 RESULT_PREFIX = "RESULT_JSON:"
 
@@ -1222,8 +1217,8 @@ def run_child(args):
             from autorun.vendor_dss.activation_offload import install_activation_offload
             dss_manager = install_activation_offload(model)
         elif mode in ("hf_offload", "hf_prefetch"):
-            hf_manager = get_checkpoint_hidden_states_offloading_ctx_manager(
-                use_pin_memory=bool(args.act_pin_memory), use_streams=bool(args.act_use_streams))
+            hf_manager = get_checkpoint_hidden_states_offloading_ctx_manager(prefetch=(mode == "hf_prefetch"),
+                                                                             use_pin_memory=bool(args.act_pin_memory))
             ctx_factory = lambda: hf_manager  # noqa: E731
         elif native:
             if mode == "ds_async_prefetch":
@@ -1604,13 +1599,7 @@ if [ -n "${CUDA_VISIBLE_DEVICES:-}" ]; then dev=$(echo "$CUDA_VISIBLE_DEVICES" |
 bdf=$(nvidia-smi --query-gpu=pci.bus_id --format=csv,noheader -i "$dev" | tr 'A-F' 'a-f')
 node=$(cat "/sys/bus/pci/devices/${bdf: -12}/numa_node" 2>/dev/null || echo -1)
 if ! [ "$node" -ge 0 ] 2>/dev/null; then
-  if [ "${DS_NPU_RANK_NUMA:-0}" = "1" ]; then
-    # Ascend exposes no device NUMA node; spread ranks one per host node so a
-    # single 258 GB node is not asked to hold eight offload pools.
-    node="$LOCAL_RANK"
-  else
-    echo "[numa] local_rank=$LOCAL_RANK gpu=$dev bdf=$bdf node=unknown; refusing to run unbound" >&2; exit 3
-  fi
+  echo "[numa] local_rank=$LOCAL_RANK gpu=$dev bdf=$bdf node=unknown; refusing to run unbound" >&2; exit 3
 fi
 echo "[numa] local_rank=$LOCAL_RANK gpu=$dev bdf=$bdf node=$node cpunodebind=$node preferred=$node" >&2
 exec numactl --cpunodebind="$node" --preferred="$node" "$@"
@@ -1630,7 +1619,8 @@ def run_driver(args):
                 str(args.warmup), "--iters",
                 str(args.iters), "--mbs",
                 str(args.mbs), "--gas",
-                str(args.gas), "--cpu_optimizer", args.cpu_optimizer
+                str(args.gas), "--cpu_optimizer", args.cpu_optimizer, "--nproc",
+                str(args.nproc)
             ]
             if args.fused_ce:
                 child.append("--fused_ce")
@@ -1686,8 +1676,8 @@ def run_driver(args):
                     "torch.distributed.run",
                     *(["--no-python"] if args.numa_bind == "node" else []),
                     *(["--numa-binding=node"] if args.numa_bind == "torchrun_node" else []),
-                    f"--nproc-per-node={nproc}",
-                    f"--master-port={port}",
+                    f"--nproc_per_node={nproc}",
+                    f"--master_port={port}",
                 ]
                 hosts = []
                 if nnodes > 1:
@@ -1696,9 +1686,9 @@ def run_driver(args):
                     master = args.master_addr or hosts[0]
                     cmd.extend([
                         f"--nnodes={nnodes}",
-                        "--rdzv-backend=c10d",
-                        f"--rdzv-endpoint={master}:{port}",
-                        f"--rdzv-id=bench{port}",
+                        "--rdzv_backend=c10d",
+                        f"--rdzv_endpoint={master}:{port}",
+                        f"--rdzv_id=bench{port}",
                     ])
                 else:
                     cmd.append("--standalone")
@@ -1711,7 +1701,7 @@ def run_driver(args):
                         raise ValueError("--numa_bind ds_bind_cores supports a single node only")
                     cmd = [
                         sys.executable, "-m", "deepspeed.launcher.runner", f"--num_gpus={nproc}",
-                        f"--master-port={port}", "--bind_cores_to_rank", "--no_local_rank"
+                        f"--master_port={port}", "--bind_cores_to_rank", "--no_local_rank"
                     ] + child
             else:
                 cmd = [sys.executable] + child

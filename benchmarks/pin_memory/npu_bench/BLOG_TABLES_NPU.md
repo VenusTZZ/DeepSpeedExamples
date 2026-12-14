@@ -4,7 +4,7 @@ These scripts are the NPU counterparts of the recipes ruwase's benchmark README
 uses. The names follow the benchmark workload names with an `_npu` suffix;
 shared helpers live in `npu_bench/`.
 
-All scripts are run from `draft/bench` as `npu_bench/<script>`. They resolve `python` and `deepspeed`
+All scripts are run from `benchmarks/pin_memory` as `npu_bench/<script>`. They resolve `python` and `deepspeed`
 from the active Ascend conda environment (`PATH`); the model/results paths
 default to the repo layout. Override `ASCEND_PY`, `ASCEND_DS`,
 `ASCEND_PREFIX`, `MODEL_DIR` or `RESULTS_DIR` when needed.

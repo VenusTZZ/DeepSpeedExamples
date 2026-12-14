@@ -195,7 +195,7 @@ def run_arm(args):
         if args.act_mem_opt:
             if args.tiled_mlp:
                 act_mem_opt.extend(_install_tiled_mlp(model))
-            use_tiled_ce = os.environ.get("DS_FORCE_TILED_CE") == "1" or "liger_fused_linear_ce" not in act_mem_opt
+            use_tiled_ce = "liger_fused_linear_ce" not in act_mem_opt
             if use_tiled_ce:
                 act_mem_opt.append("tiled_fused_ce")
             act_mem_opt.append("flash_attn_2_if_available")

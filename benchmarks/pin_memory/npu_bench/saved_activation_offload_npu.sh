@@ -32,7 +32,7 @@ if [ "$MULTI" = 0 ]; then
     cd "$BENCH_DIR"
     exec "$ASCEND_DS" --include "localhost:${SINGLE_CHIP}" --bind_cores_to_rank \
         --bind_core_list="$SINGLE_CORES" --no_local_rank \
-        saved_activation_offload/bench.py --model "$MODEL" --batch 1 --seq "$SEQ" \
+        saved_activation_offload/bench_npu.py --model "$MODEL" --batch 1 --seq "$SEQ" \
         --steps 10 --warmup 1 --offload-optimizer --act-mem-opt \
         --offload-tensors -1 --credits 1 --prefetch 2 --mode offload \
         --pin "$PIN" --manifest-out "$MANIFEST"
@@ -69,7 +69,7 @@ cmd=("$ASCEND_PY" -m torch.distributed.run --standalone --nproc_per_node=8
 if [ "$ARM" = untuned ] || [ "$ARM" = pin_unbound ]; then
     cmd=("$ASCEND_PY" -m torch.distributed.run --standalone --nproc_per_node=8
          --master_port "${MASTER_PORT:-$((31000 + $$ % 500))}"
-         saved_activation_offload/bench.py
+         saved_activation_offload/bench_npu.py
          --model "$MODEL" --batch 1 --seq "$SEQ" --steps 10 --warmup 5
          --zero2-gpu --act-mem-opt --offload-tensors -1 --credits 1 --prefetch 2
          --mode offload --pin "$PIN" --credit-timeout-s 180
