@@ -24,7 +24,7 @@ Pass ``--fused_ce`` to use Liger fused linear+cross-entropy (no full logits tens
 Pass ``--sum_loss`` to skip lm_head/CE (loss = last_hidden.float().sum()).
 Pass ``--zero2`` for ZeRO-2 with GPU Adam. Pass ``--zero2_offload`` for ZeRO-2 + CPU Adam.
 Pass ``--zero3`` for ZeRO-3 with GPU Adam.
-Pass ``--nproc N`` to launch each child under torchrun (N GPUs per node).
+Pass ``--nproc N`` to launch each child under the selected launcher (N devices per node).
 Pass ``--nnodes 2 --hostfile /job/hostfile`` for a 2-node job (world size = nnodes * nproc).
 Pass ``--autoep_size N`` for AutoEP + ZeRO (shards experts so GPU Adam can fit MoE).
 Qwen3.5 loads the text config only (no vision encoder). AutoEP Qwen3.5 needs
@@ -75,14 +75,15 @@ def parse_args():
                    action="store_true",
                    help="ZeRO-3 with param+grad sharding AND optimizer states offloaded to CPU "
                    "(DeepSpeedCPUAdam)")
-    p.add_argument("--nproc", type=int, default=1, help="GPUs per node (1 = single process; >1 uses torchrun)")
+    p.add_argument("--nproc", type=int, default=1, help="devices per node (1 = single process; >1 launches children)")
     p.add_argument("--numa_bind",
-                   choices=("none", "node", "torchrun_node", "ds_bind_cores"),
+                   choices=("none", "ds_unbound", "node", "torchrun_node", "ds_bind_cores"),
                    default="none",
                    help="node: run each torchrun rank under numactl --cpunodebind=N --preferred=N, N = its GPU's "
                    "NUMA node (also opts the rank out of automatic NUMA balancing). Fails if N is unknown. "
                    "torchrun_node: torchrun --numa-binding=node (CPU affinity only, no memory policy). "
-                   "ds_bind_cores: launch with deepspeed --bind_cores_to_rank instead of torchrun "
+                   "ds_unbound: launch with DeepSpeed's launcher without CPU/memory binding. "
+                   "ds_bind_cores: launch with deepspeed --bind_cores_to_rank "
                    "(numactl -m <node> -C <cores split by rank order>; single node only).")
     p.add_argument("--nnodes", type=int, default=1, help="torchrun nnodes (1 = standalone; >1 needs --hostfile)")
     p.add_argument("--hostfile", default="", help="DeepSpeed-style hostfile; required when --nnodes>1")
@@ -1607,7 +1608,13 @@ if [ -n "${CUDA_VISIBLE_DEVICES:-}" ]; then dev=$(echo "$CUDA_VISIBLE_DEVICES" |
 bdf=$(nvidia-smi --query-gpu=pci.bus_id --format=csv,noheader -i "$dev" | tr 'A-F' 'a-f')
 node=$(cat "/sys/bus/pci/devices/${bdf: -12}/numa_node" 2>/dev/null || echo -1)
 if ! [ "$node" -ge 0 ] 2>/dev/null; then
-  if [ "${DS_NPU_RANK_NUMA:-0}" = "1" ]; then
+  if [ -n "${DS_NPU_RANK_NUMA_MAP:-}" ]; then
+    # Explicit rank->node map, e.g. 2,5,0,1,0,4,4,0 for local ranks 0..7.
+    node=$(echo "$DS_NPU_RANK_NUMA_MAP" | cut -d, -f$((LOCAL_RANK + 1)))
+    case "$node" in
+      ''|*[!0-9]*) echo "[numa] bad DS_NPU_RANK_NUMA_MAP=$DS_NPU_RANK_NUMA_MAP for local_rank=$LOCAL_RANK" >&2; exit 3 ;;
+    esac
+  elif [ "${DS_NPU_RANK_NUMA:-0}" = "1" ]; then
     # Ascend exposes no device NUMA node; spread ranks one per host node so a
     # single 258 GB node is not asked to hold eight offload pools.
     node="$LOCAL_RANK"
@@ -1683,39 +1690,52 @@ def run_driver(args):
             nnodes = int(args.nnodes)
             if nproc > 1:
                 port = 29556 + (seqlen + args.mbs * 17 + args.gas * 31 + hash(mode)) % 1000
-                cmd = [
-                    sys.executable,
-                    "-m",
-                    "torch.distributed.run",
-                    *(["--no-python"] if args.numa_bind == "node" else []),
-                    *(["--numa-binding=node"] if args.numa_bind == "torchrun_node" else []),
-                    f"--nproc-per-node={nproc}",
-                    f"--master-port={port}",
-                ]
                 hosts = []
-                if nnodes > 1:
-                    hostfile = args.hostfile or "/job/hostfile"
-                    hosts = _hostfile_hosts(hostfile)
-                    master = args.master_addr or hosts[0]
-                    cmd.extend([
-                        f"--nnodes={nnodes}",
-                        "--rdzv-backend=c10d",
-                        f"--rdzv-endpoint={master}:{port}",
-                        f"--rdzv-id=bench{port}",
-                    ])
-                else:
-                    cmd.append("--standalone")
-                if args.numa_bind == "node":
-                    cmd = cmd + ["bash", "-c", _NUMA_WRAP, "numa_wrap", sys.executable] + child
-                else:
-                    cmd = cmd + child
-                if args.numa_bind == "ds_bind_cores":
+                if args.numa_bind in ("ds_unbound", "ds_bind_cores"):
                     if nnodes > 1:
-                        raise ValueError("--numa_bind ds_bind_cores supports a single node only")
+                        raise ValueError("--numa_bind ds_unbound/ds_bind_cores supports a single node only")
+                    # --num_gpus makes the DeepSpeed launcher ignore
+                    # ASCEND_RT_VISIBLE_DEVICES and use devices 0..nproc-1.
+                    # Pass the visible list through --include instead so the
+                    # launcher keeps using the cards this run selected.
+                    visible = os.environ.get("ASCEND_RT_VISIBLE_DEVICES", "").strip()
+                    device_arg = f"--include=localhost:{visible}" if visible else f"--num_gpus={nproc}"
                     cmd = [
-                        sys.executable, "-m", "deepspeed.launcher.runner", f"--num_gpus={nproc}",
-                        f"--master-port={port}", "--bind_cores_to_rank", "--no_local_rank"
-                    ] + child
+                        sys.executable, "-m", "deepspeed.launcher.runner", device_arg,
+                        f"--master_port={port}", "--no_local_rank"
+                    ]
+                    if args.numa_bind == "ds_bind_cores":
+                        cmd.append("--bind_cores_to_rank")
+                    wrap = os.environ.get("DS_LAUNCHER_WRAP", "").strip()
+                    if wrap:
+                        cmd.append(wrap)
+                    cmd += child
+                else:
+                    cmd = [
+                        sys.executable,
+                        "-m",
+                        "torch.distributed.run",
+                        *(["--no-python"] if args.numa_bind == "node" else []),
+                        *(["--numa-binding=node"] if args.numa_bind == "torchrun_node" else []),
+                        f"--nproc-per-node={nproc}",
+                        f"--master-port={port}",
+                    ]
+                    if nnodes > 1:
+                        hostfile = args.hostfile or "/job/hostfile"
+                        hosts = _hostfile_hosts(hostfile)
+                        master = args.master_addr or hosts[0]
+                        cmd.extend([
+                            f"--nnodes={nnodes}",
+                            "--rdzv-backend=c10d",
+                            f"--rdzv-endpoint={master}:{port}",
+                            f"--rdzv-id=bench{port}",
+                        ])
+                    else:
+                        cmd.append("--standalone")
+                    if args.numa_bind == "node":
+                        cmd = cmd + ["bash", "-c", _NUMA_WRAP, "numa_wrap", sys.executable] + child
+                    else:
+                        cmd = cmd + child
             else:
                 cmd = [sys.executable] + child
                 hosts = []

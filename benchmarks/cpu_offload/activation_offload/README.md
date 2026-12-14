@@ -59,7 +59,7 @@ python bench.py --model Qwen/Qwen3-8B --batch 1 \
     --seq 65536 --offload-optimizer --act-mem-opt --steps 10 --warmup 1
 ```
 
-## Environment setup (Ascend 910B3, CANN 9.1.0 + torch 2.10)
+## Environment setup (Ascend 910B, CANN 9.1.0 + torch 2.10)
 
 ```bash
 conda activate <your-env>            # torch_npu env, e.g. torch 2.10.0+cpu + torch_npu 2.10.0.post7 + transformers 5.19.0
@@ -68,7 +68,7 @@ export ASCEND_RT_VISIBLE_DEVICES=0
 ulimit -l unlimited
 ```
 
-One-click run — `npu_bench/activation_offload_npu.sh` runs the published Ascend 910B3 rows
+One-click run — `npu_bench/activation_offload_npu.sh` runs the published Ascend 910B rows
 (Qwen3-4B 64K packed 4K, Qwen3.5-4B 64K dense; 10 steps / 1 warmup, native pin). Run from
 `benchmarks/cpu_offload`:
 

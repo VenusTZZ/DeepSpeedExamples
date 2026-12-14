@@ -212,7 +212,7 @@ python benchmarks/cpu_offload/saved_activation_offload/bench.py \
     --discover-calib-seqs 4096 8192 --manifest-out qwen3-8b-seq65536-manifest.json
 ```
 
-## Environment setup (Ascend 910B3, CANN 9.1.0 + torch 2.10)
+## Environment setup (Ascend 910B, CANN 9.1.0 + torch 2.10)
 
 ```bash
 conda activate <your-env>            # torch_npu env, e.g. torch 2.10.0+cpu + torch_npu 2.10.0.post7 + transformers 5.19.0
@@ -221,8 +221,8 @@ export ASCEND_RT_VISIBLE_DEVICES=0
 ulimit -l unlimited
 ```
 
-One-click run — `npu_bench/saved_activation_offload_npu.sh` runs the published Ascend 910B3
-rows (Qwen3-4B 24K, Qwen3.5-4B 16K; 10 steps / 1 warmup, native pin). Run from
+One-click run — `npu_bench/saved_activation_offload_npu.sh` runs the published Ascend 910B
+rows (Qwen3-4B 12K, Qwen3.5-4B 12K; 10 steps / 1 warmup, native pin). Run from
 `benchmarks/cpu_offload`:
 
 ```bash
@@ -243,7 +243,7 @@ Notes:
 
 - Historical 910B4 note: the 29.5 GiB card OOMed the full-residency discovery pass at
   seq 4096 (~27.1 GiB reserved); seq 2048 worked. Qwen3-8B ZeRO-2 static state (32.8 GB)
-  exceeded the card. The published 910B3 rows use Qwen3-4B 24K and Qwen3.5-4B 16K.
+  exceeded the card. The published Ascend 910B rows use Qwen3-4B 12K and Qwen3.5-4B 12K.
 
 ## Repro: widened-scope sweep, seq-extrapolated discovery, k/credits ablations
 

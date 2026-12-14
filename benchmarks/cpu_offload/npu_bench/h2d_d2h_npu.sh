@@ -1,5 +1,5 @@
 #!/bin/bash
-# Blog row: Host-device copy, Ascend 910B3.
+# Blog row: Host-device copy, Ascend 910B.
 # 256 MiB copies. MODE selects the host page size: 4k, 2m, or 64k (64k needs a
 # reserved hugetlb pool). The helper prints pageable, native-registered and
 # torch-pin GB/s; the table's ratio is computed from those lines.
@@ -22,7 +22,9 @@ if [ "$SCOPE" = single ]; then
     export ASCEND_RT_VISIBLE_DEVICES="${ASCEND_RT_VISIBLE_DEVICES:-$SINGLE_CHIP}"
     export DS_NPU_COMPAT=1
     export LOCAL_RANK=0
-    exec numactl -m "$SINGLE_NODE" -C "$SINGLE_CORES" "$ASCEND_PY" "$NPU_DIR/copy_wall_npu.py"
+    exec "$ASCEND_DS" --include "localhost:${SINGLE_CHIP}" --bind_cores_to_rank \
+        --bind_core_list="$SINGLE_CORES" --no_local_rank --no_python \
+        "$ASCEND_PY" "$NPU_DIR/copy_wall_npu.py"
 fi
 
 if [ "$SCOPE" != all ]; then

@@ -14,7 +14,7 @@ python bench.py --model Qwen/Qwen3-8B --batch 1 --seq 4096 --steps 10
 python bench.py --model Qwen/Qwen3.5-9B --batch 1 --seq 4096 --steps 10
 ```
 
-Ascend 910B3 rows use `Qwen/Qwen3-4B` and `Qwen/Qwen3.5-4B` at seq 2048. Run
+Ascend 910B rows use `Qwen/Qwen3-4B` and `Qwen/Qwen3.5-4B` at seq 2048. Run
 `FAMILY=qwen3 npu_bench/model_tensor_offload_npu.sh` (or `FAMILY=qwen3.5`) from
 `benchmarks/cpu_offload`; see [`npu_bench/BLOG_TABLES_NPU.md`](../npu_bench/BLOG_TABLES_NPU.md).
 

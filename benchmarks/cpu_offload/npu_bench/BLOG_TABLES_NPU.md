@@ -1,4 +1,4 @@
-# Blog table scripts — Ascend 910B3 (`*_npu`)
+# Blog table scripts — Ascend 910B (`*_npu`)
 
 These scripts are the NPU counterparts of the recipes ruwase's benchmark README
 uses. The names follow the benchmark workload names with an `_npu` suffix;
@@ -15,8 +15,8 @@ conda activate tzzcann          # or put its bin on PATH
 # ASCEND_PY=/path/to/python ASCEND_DS=/path/to/deepspeed npu_bench/model_tensor_offload_npu.sh
 ```
 
-The single-card CPU/NUMA binding defaults are `SINGLE_NODE=0`,
-`SINGLE_CORES=0-39`; the multi-card list is `MULTI_VISIBLE=8..15`. All three are
+The single-device defaults are `SINGLE_CHIP=15` and `SINGLE_CORES=0-39`; the
+multi-device list is `MULTI_VISIBLE=8..15` (the 8 NPU dies of NPU 4-7). All three are
 plain environment overrides. The H200 rows are the same `bench.py` /
 `bench_8gpu.py` commands documented in [`README.md`](../README.md); the B60 rows are
 still pending.
@@ -26,24 +26,23 @@ still pending.
 | Script | Blog row | Scope |
 |---|---|---|
 | `model_tensor_offload_npu.sh` | Model-tensor offload | single device |
-| `optimizer_offload_npu.sh` | Optimizer offload | 8 cards |
-| `activation_offload_npu.sh` | Activation checkpoint offload | single / 8 cards |
-| `saved_activation_offload_npu.sh` | Saved-activation offload | single / 8 cards |
-| `h2d_d2h_npu.sh` | Host-device copy | single / 8 cards |
+| `optimizer_offload_npu.sh` | Optimizer offload | 8 NPU dies |
+| `activation_offload_npu.sh` | Activation checkpoint offload | single / 8 NPU dies |
+| `saved_activation_offload_npu.sh` | Saved-activation offload | single / 8 NPU dies |
+| `h2d_d2h_npu.sh` | Host-device copy | single / 8 NPU dies |
 | `_blog_env_npu.sh` | shared paths/env | helper |
-| `rank_numa_wrap_npu.py` | per-rank numactl wrapper | saved multi helper |
 | `copy_wall_npu.py` | wall-clock copy + huge-page knob | copy helper |
 
 ## Single-device table
 
 | Table row | Ascend value | Command |
 |---|---:|---|
-| Model-tensor, Qwen3 | 1.29× (2K) | `FAMILY=qwen3 npu_bench/model_tensor_offload_npu.sh` |
-| Model-tensor, Qwen3.5 | 1.27× (2K) | `FAMILY=qwen3.5 npu_bench/model_tensor_offload_npu.sh` |
-| Activation checkpoint, Qwen3 | 1.01× (64K) | `FAMILY=qwen3 PIN=1 npu_bench/activation_offload_npu.sh` |
-| Activation checkpoint, Qwen3.5 | 1.00× (64K) | `FAMILY=qwen3.5 PIN=1 npu_bench/activation_offload_npu.sh` |
-| Saved-activation, Qwen3 | 1.15× (24K) | `FAMILY=qwen3 PIN=1 npu_bench/saved_activation_offload_npu.sh` |
-| Saved-activation, Qwen3.5 | 1.11× (16K) | `FAMILY=qwen3.5 PIN=1 npu_bench/saved_activation_offload_npu.sh` |
+| Model-tensor, Qwen3 | 1.31× (6K) | `FAMILY=qwen3 npu_bench/model_tensor_offload_npu.sh` |
+| Model-tensor, Qwen3.5 | 1.30× (4K) | `FAMILY=qwen3.5 npu_bench/model_tensor_offload_npu.sh` |
+| Activation checkpoint, Qwen3 | 1.02× (128K) | `FAMILY=qwen3 PIN=1 npu_bench/activation_offload_npu.sh` |
+| Activation checkpoint, Qwen3.5 | 1.01× (72K) | `FAMILY=qwen3.5 PIN=1 npu_bench/activation_offload_npu.sh` |
+| Saved-activation, Qwen3 | 1.21× (12K) | `FAMILY=qwen3 PIN=1 npu_bench/saved_activation_offload_npu.sh` |
+| Saved-activation, Qwen3.5 | 1.19× (12K) | `FAMILY=qwen3.5 PIN=1 npu_bench/saved_activation_offload_npu.sh` |
 
 The pageable arm of each pair is `PIN=0`; the script prints one arm, so run both
 and divide. The model-tensor script runs the bench's internal pin/pageable pair
@@ -51,66 +50,78 @@ and prints `pinning speedup`.
 
 Exact single-device parameters:
 
-- **Model-tensor**: Qwen3-4B / Qwen3.5-4B, batch 1, seq 2048, 10 steps, 1 warmup,
-  native pin backend, DeepSpeed launcher binding (`numactl -m 0 -C 0-39`).
-- **Activation, Qwen3**: packed 4K-token samples (16×4096 = 64K), `ds_async`,
-  CPU AdamW, native pin backend, `numactl -m 0 -C 0-39`, 10 steps / 1 warmup.
-  Measured 19.4863 -> 19.3482 s (1.0071×), 28.70 GB peak, `numerics_valid=true`.
-- **Activation, Qwen3.5**: dense 64K, `hf_offload`, CPU AdamW, native pin backend,
-  `numactl -m 0 -C 0-39`, 10 steps / 1 warmup. Measured 34.354 -> 34.242 s
-  (1.0033×), 50.32 GB peak. Packed 4K was 1.003× with `numerics_valid=false`, so
-  it is not used.
-- **Saved, Qwen3**: 24K, CPU Adam, native pin, manifest
-  `results_blog/ascend_910b3/seqprobe_2026-11-25/prep1c_saooff_Qwen3-4B_24576.json`,
-  10 steps / 1 warmup; measured 13.298 -> 11.539 s (1.15×), 36.38 GB peak.
-- **Saved, Qwen3.5**: 16K, CPU Adam, native pin, manifest
-  `results_blog/ascend_910b3/multi_final_2026-11-25/Qwen354B_16384_manifest_cal.json`,
-  10 steps / 1 warmup; measured 10.541 -> 9.516 s (1.11×), 43.58 GB peak.
-  20K was 1.09× and 24K OOMs, so 16K remains.
+- **Model-tensor**: Qwen3-4B seq 6144 / Qwen3.5-4B seq 4096, batch 1, 10 steps,
+  1 warmup, native pin backend, DeepSpeed launcher binding
+  (`--bind_cores_to_rank --bind_core_list=0-39`, `OMP_NUM_THREADS=40`). Measured 3.860 -> 2.938 s (1.31×, 47.08 GB peak) and
+  3.943 -> 3.039 s (1.30×, 41.56 GB peak).
+- **Activation, Qwen3**: 128K packed 4K-token samples (32×4096), `ds_async`,
+  CPU AdamW, native pin backend, DeepSpeed launcher (`--bind_cores_to_rank
+  --bind_core_list=0-39`, `OMP_NUM_THREADS=40`),
+  10 steps / 1 warmup. Measured 36.525 -> 35.770 s (1.02×), 56.63 GB reserved peak.
+- **Activation, Qwen3.5**: dense 72K, `hf_offload`, CPU AdamW, native pin backend,
+  DeepSpeed launcher (`--bind_cores_to_rank --bind_core_list=0-39`,
+  `OMP_NUM_THREADS=40`), `--modes hf_offload` on
+  `bench_8gpu_npu.py --nproc 1`, 10 steps / 1 warmup. Measured 38.481 -> 38.021 s
+  (1.01×), 60.10 GB reserved peak.
+- **Saved, Qwen3**: 12K, CPU Adam, DeepSpeed launcher `--include localhost:15
+  --bind_cores_to_rank --bind_core_list=0-39 --no_local_rank` (`OMP_NUM_THREADS=40`),
+  native pin, manifest
+  `results_blog/ascend_910b3/multi_final_2026-11-25/Qwen34B_12288_manifest.json`,
+  10 steps / 1 warmup; measured 7.034 -> 5.814 s (1.21×), 40.90 GB reserved peak.
+- **Saved, Qwen3.5**: 12K, CPU Adam, DeepSpeed launcher `--include localhost:15
+  --bind_cores_to_rank --bind_core_list=0-39 --no_local_rank` (`OMP_NUM_THREADS=40`),
+  native pin, manifest
+  `results_blog/ascend_910b3/multi_final_2026-11-25/Qwen354B_12288_manifest_cal.json`,
+  10 steps / 1 warmup; measured 8.514 -> 7.133 s (1.19×), 61.32 GB reserved peak.
 
-## Multi-device table (8×Ascend 910B3)
+## Multi-device table (8 Ascend NPU dies)
 
 | Table row | Ascend value (Pinning / NUMA / CPU threads / All) | Command |
 |---|---|---|
-| Optimizer, Qwen3 | 1.14 / 1.02 / 1.80 / 2.03 | `FAMILY=qwen3 ARM=all npu_bench/optimizer_offload_npu.sh` |
-| Optimizer, Qwen3.5 | 1.12 / 1.03 / 1.63 / 1.91 | `FAMILY=qwen3.5 ARM=all npu_bench/optimizer_offload_npu.sh` |
+| Optimizer, Qwen3 | 1.11 / 1.02 / 1.58 / 1.81 | `FAMILY=qwen3 ARM=all npu_bench/optimizer_offload_npu.sh` |
+| Optimizer, Qwen3.5 | 1.05 / 1.02 / 1.22 / 1.28 | `FAMILY=qwen3.5 ARM=all npu_bench/optimizer_offload_npu.sh` |
 | Activation, Qwen3 | 1.02 / 1.01 / — / 1.02 | `FAMILY=qwen3 MULTI=1 ARM=all npu_bench/activation_offload_npu.sh` |
-| Activation, Qwen3.5 | 1.01 / 1.00 / — / 1.02 | `FAMILY=qwen3.5 MULTI=1 ARM=all npu_bench/activation_offload_npu.sh` |
-| Saved, Qwen3 | 1.27 / 1.52 / — / 1.94 | `FAMILY=qwen3 MULTI=1 ARM=pin npu_bench/saved_activation_offload_npu.sh` |
-| Saved, Qwen3.5 | 1.26 / 1.26 / — / 1.59 | `FAMILY=qwen3.5 MULTI=1 ARM=pin npu_bench/saved_activation_offload_npu.sh` |
+| Activation, Qwen3.5 | 1.01 / 1.00 / — / 1.01 | `FAMILY=qwen3.5 MULTI=1 ARM=all npu_bench/activation_offload_npu.sh` |
+| Saved, Qwen3 | 1.16 / 1.21 / — / 1.58 | `FAMILY=qwen3 MULTI=1 ARM=pin npu_bench/saved_activation_offload_npu.sh` |
+| Saved, Qwen3.5 | 1.34 / 1.25 / — / 1.57 | `FAMILY=qwen3.5 MULTI=1 ARM=pin npu_bench/saved_activation_offload_npu.sh` |
 
 The three columns use different denominators; run all arms for the row:
 
 - **Optimizer**: `ARM=untuned` (unbound/pageable/OMP=1), `ARM=numa`
-  (per-rank pageable/OMP=1), `ARM=pin` (per-rank pinned/OMP=1), `ARM=threads`
-  (unbound/pageable/OMP=40), `ARM=all` (per-rank pinned/OMP=40). Pinning =
-  numa/pin, NUMA = untuned/numa, CPU threads = untuned/threads, All =
-  untuned/all. Qwen3-4B/Qwen3.5-4B, 4K tokens per GPU, 10 steps / 1 warmup,
-  `bench_8gpu.py --zero2_offload --cpu_optimizer AdamW --fused_ce
-  --tiled_mlp_shards 4 --modes gc --seqlens 4096`.
-- **Activation**: Qwen3-4B 64K packed 4K (16×4096), `ds_async`, GPU Adam
-  (`--zero2`), native pin; Qwen3.5-4B 32K dense, `hf_offload`, GPU Adam,
-  native pin. `ARM=untuned|numa|all` (Pinning = numa/all, NUMA = untuned/numa,
-  All = untuned/all). 64K dense for Qwen3.5 OOMs; 32K remains. 10 steps /
-  1 warmup; `OMP_NUM_THREADS=1`.
+  (DeepSpeed launcher bound pageable/OMP=1), `ARM=pin` (DeepSpeed launcher
+  bound pinned/OMP=1), `ARM=threads` (unbound/pageable/OMP=40), `ARM=all`
+  (DeepSpeed launcher bound pinned/OMP=40). Pinning =
+  untuned/pin_unbound, NUMA = untuned/numa, CPU threads = untuned/threads,
+  All = untuned/all. Qwen3-14B 8K / Qwen3.5-9B 24K tokens per GPU, 10 steps /
+  1 warmup, `bench_8gpu_npu.py --zero2_offload --cpu_optimizer AdamW
+  --fused_ce --tiled_mlp_shards 4 --modes gc --seqlens <8192|24576>`.
+- **Activation**: Qwen3-4B 76K packed 4K (19×4096), `ds_async`, GPU Adam
+  (`--zero2`), native pin; Qwen3.5-4B 64K dense, `ds_async`, GPU Adam,
+  native pin. `ARM=untuned|numa|pin_unbound|all` (Pinning = untuned/pin_unbound,
+  NUMA = untuned/numa, All = untuned/all). 10 steps / 1 warmup;
+  `OMP_NUM_THREADS=1` for untuned, pin_unbound and NUMA arms, 40 for All;
+  saved-activation uses `OMP_NUM_THREADS=1` in every arm.
 - **Saved**: Qwen3-4B / Qwen3.5-4B, 8K per GPU, GPU Adam (`--zero2-gpu`),
   5 warmups, `--offload-tensors -1 --credits 1 --prefetch 2
   --credit-timeout-s 180`; manifests `Qwen34B_8192_manifest.json` and
-  `Qwen354B_8192_manifest_cal.json`. `ARM=untuned|numa|pin`; Pinning =
-  numa/pin, NUMA = untuned/numa, All = untuned/pin.
+  `Qwen354B_8192_manifest_cal.json`. `ARM=untuned|numa|pin|pin_unbound`;
+  Pinning = untuned/pin_unbound, NUMA = untuned/numa, All = untuned/pin.
 
 ## Host-device copy
 
 | Table row | Ascend value | Command |
 |---|---:|---|
-| Host to device, single | 2.24× | `SCOPE=single npu_bench/h2d_d2h_npu.sh` |
-| Host to device, 8 cards | 4.37× | `SCOPE=all npu_bench/h2d_d2h_npu.sh` |
-| Device to host, single | 2.25× | `SCOPE=single npu_bench/h2d_d2h_npu.sh` |
-| Device to host, 8 cards | 3.59× | `SCOPE=all npu_bench/h2d_d2h_npu.sh` |
+| Host to device, single | 5.4× | `MODE=4k SCOPE=single npu_bench/h2d_d2h_npu.sh` |
+| Host to device, 8 NPU dies | 6.2× | `MODE=4k SCOPE=all npu_bench/h2d_d2h_npu.sh` |
+| Device to host, single | 2.7× | `MODE=4k SCOPE=single npu_bench/h2d_d2h_npu.sh` |
+| Device to host, 8 NPU dies | 2.6× | `MODE=4k SCOPE=all npu_bench/h2d_d2h_npu.sh` |
 
-The helper prints all arms.
-The raw numbers (single/8-card) are pageable H2D 19.04/9.17 -> native 42.56/40.04 GB/s
-and pageable D2H 18.76/10.85 -> native 42.17/38.94 GB/s.
+The helper prints all arms. At 4 KiB host pages, single-device pageable
+21.63/16.20 -> native 116.66/44.44 GB/s (H2D/D2H); eight-die pageable
+16.73/14.72 -> native 103.32/38.34 GB/s per NPU (wall clock, smaller-ratio run).
+The 2 MiB pageable arm is faster (58.95/43.09 single, 36.91/35.05 eight), but
+the native-pinned buffer is a 4 KiB allocator, so those are a page-size
+sensitivity, not a same-page pin speedup.
 
 ## H200 rows
 

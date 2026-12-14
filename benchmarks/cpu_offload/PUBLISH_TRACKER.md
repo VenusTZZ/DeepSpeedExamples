@@ -16,7 +16,7 @@ and the launch policy for each row.
 
 ## Open
 
-- [ ] **Ascend 910B4, bound re-run (historical; the current 910B3 rows are collected).** Model-tensor
+- [ ] **Ascend 910B4, bound re-run (historical; the current Ascend 910B rows are collected).** Model-tensor
   (Qwen3-4B, seq 1024 and 2048), activation checkpoint (Qwen3-4B, seq 8192), saved-activation
   (Qwen3-4B, seq 2048; the same flags now live in `npu_bench/saved_activation_offload_npu.sh`:
   `--offload-tensors -1 --credits 1 --prefetch 2`; the unbound 1.14× row used K=3). Current figures are
