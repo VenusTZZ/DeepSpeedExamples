@@ -153,8 +153,10 @@ per-arm commands.
 `BLOG_TABLES_NPU.md` list the exact arms (`untuned`, `numa`, `pin`, `pin_unbound`, plus `threads`
 and `all` where they apply). The copy helper adds `MODE=4k|2m|64k` for the page-size arms.
 Override `ASCEND_PY`, `ASCEND_DS`, `ASCEND_PREFIX`, `MODEL_DIR`, `RESULTS_DIR`, `SINGLE_CHIP`,
-`SINGLE_CORES`, or `MULTI_VISIBLE` when needed. The frozen saved-activation manifests and archived
-raw logs are under
+`SINGLE_CORES`, or `MULTI_VISIBLE` when needed. The copy helper also takes
+`BUFFER_MODE=random|constant` and `SEED` (default `BUFFER_MODE=random`, `SEED=0`;
+random uses standard-normal `h.normal_()`, constant uses `h.fill_(1.0)`). The frozen
+saved-activation manifests and archived raw logs are under
 [`results_blog/ascend_910b/`](results_blog/ascend_910b/README.md).
 
 ## Method

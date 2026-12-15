@@ -9,9 +9,12 @@ torch.npu.synchronize() and exposes the page-size knob:
   THP_MODE=4k  prctl(PR_SET_THP_DISABLE) + MADV_NOHUGEPAGE (4 KiB pages)
   THP_MODE=2m  MADV_HUGEPAGE (2 MiB pages)
   THP_MODE=64k  MAP_HUGETLB buffer with 64 KiB pages (reserve the pool first)
+  BUFFER_MODE=random   standard-normal host buffers (default; published eight-die rows)
+  BUFFER_MODE=constant all-ones host buffers
+  SEED=0               CPU RNG seed for BUFFER_MODE=random
 
-It prints pageable, native-registered and torch-pin H2D/D2H in GB/s. Use
-SIZE_MIB/ITERS to override the 256 MiB / 400-iteration defaults.
+It prints pageable, native-registered, native-pin and torch-pin H2D/D2H in
+GB/s. Use SIZE_MIB/ITERS to override the 256 MiB / 400-iteration defaults.
 """
 import ctypes
 import mmap
@@ -22,6 +25,12 @@ import torch
 from deepspeed.accelerator import get_accelerator
 
 MODE = os.environ.get("THP_MODE", "4k")
+BUFFER_MODE = os.environ.get("BUFFER_MODE", "random")
+SEED = int(os.environ.get("SEED", "0"))
+if BUFFER_MODE not in ("random", "constant"):
+    raise ValueError("BUFFER_MODE must be 'random' or 'constant'")
+_BUFFER_RNG = (torch.Generator(device="cpu").manual_seed(SEED)
+               if BUFFER_MODE == "random" else None)
 SIZE_MIB = int(os.environ.get("SIZE_MIB", "256"))
 ITERS = int(os.environ.get("ITERS", "400"))
 MADV_HUGEPAGE = 14
@@ -75,7 +84,10 @@ def host_tensor(advice):
     else:
         h = torch.empty(n, dtype=torch.float32)
         libc.madvise(h.data_ptr(), nbytes, advice)
-    h.fill_(1.0)
+    if BUFFER_MODE == "random":
+        h.normal_(generator=_BUFFER_RNG)
+    else:
+        h.fill_(1.0)
     return h
 
 
@@ -92,6 +104,7 @@ os.environ.setdefault("DS_PIN_MEMORY_BACKEND", "native")
 os.environ.setdefault("DS_PIN_MEMORY_REGISTER_DEVICE", "1")
 hosts["native-pin"] = acc.pin_memory(host_tensor(advice), make_copy=False)
 hosts["torch-pin"] = acc._torch_pin_memory(host_tensor(advice))
+print("BUFFER %s seed=%s" % (BUFFER_MODE, SEED if BUFFER_MODE == "random" else "n/a"), flush=True)
 for name, host in hosts.items():
     kpage, mpage, huge = page_stats(host)
     print("MODE %s %s kpage=%dkB mmu=%dkB anon_huge=%.4f" % (MODE, name, kpage, mpage, huge), flush=True)

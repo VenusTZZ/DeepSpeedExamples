@@ -46,9 +46,13 @@ FAMILY=qwen3.5 MULTI=1 ARM=pin npu_bench/saved_activation_offload_npu.sh
 FAMILY=qwen3 npu_bench/model_tensor_offload_npu.sh
 FAMILY=qwen3 PIN=1 npu_bench/activation_offload_npu.sh
 FAMILY=qwen3 ARM=all npu_bench/optimizer_offload_npu.sh
-MODE=4k SCOPE=single npu_bench/h2d_d2h_npu.sh
-MODE=4k SCOPE=all    npu_bench/h2d_d2h_npu.sh
+BUFFER_MODE=constant MODE=4k SCOPE=single npu_bench/h2d_d2h_npu.sh
+BUFFER_MODE=random SEED=0 MODE=4k SCOPE=all    npu_bench/h2d_d2h_npu.sh
 ```
+
+`copy_wall_npu.py` defaults to `BUFFER_MODE=random` (`h.normal_()`, CPU seed
+`SEED=0`). The published eight-die rows use random buffers; the controlled
+single-device rows listed here use `BUFFER_MODE=constant` (`h.fill_(1.0)`).
 
 ### Saved-activation launcher check
 
@@ -105,6 +109,9 @@ checkpoint bench emits `numerics_valid` and `loss` (an example raw log is in
   archived raw `copy_wall_npu.py` logs from 2026-11-27/28 retained as stdout
   examples. The JSON records include written-buffer verification
   (`verify_ok`/`d2h_verify_ok`) and THP coverage; the original Dec 11/14 JSON
-  results are preserved per run and per rep.
+  results are preserved per run and per rep. The eight-die JSON records
+  `buffer_mode: random` and `seed: null` because the 2026-12-11 archived runs
+  called `h.normal_()` without an explicit seed; the unused constant-buffer
+  eight-die group was removed.
 - `activation_numerics_example/`: one archived activation-checkpoint raw log
   showing the `loss` and `numerics_valid` fields for the same benchmark family.
