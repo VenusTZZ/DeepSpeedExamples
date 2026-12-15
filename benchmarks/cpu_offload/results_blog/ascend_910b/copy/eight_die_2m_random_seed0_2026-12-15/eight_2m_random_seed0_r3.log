@@ -1,0 +1,129 @@
+[2026-12-15 12:49:38,481] [WARNING] [runner.py:214:fetch_hostfile] Unable to find hostfile, will proceed with training with local resources only.
+Detected VISIBLE_DEVICES=8,9,10,11,12,13,14,15 but ignoring it because one or several of --include/--exclude/--num_gpus/--num_nodes cl args were used. If you want to use CUDA_VISIBLE_DEVICES don't pass any of these arguments to deepspeed.
+[2026-12-15 12:49:38,482] [INFO] [runner.py:618:main] cmd = /home/wxs/miniconda/envs/tzzcann/bin/python3.10 -u -m deepspeed.launcher.launch --world_info=eyJsb2NhbGhvc3QiOiBbOCwgOSwgMTAsIDExLCAxMiwgMTMsIDE0LCAxNV19 --master_addr=127.0.0.1 --master_port=29500 --no_local_rank --enable_each_rank_log=None --bind_cores_to_rank --log_level=info /home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py
+[2026-12-15 12:49:41,384] [INFO] [launch.py:152:main] WORLD INFO DICT: {'localhost': [8, 9, 10, 11, 12, 13, 14, 15]}
+[2026-12-15 12:49:41,384] [INFO] [launch.py:158:main] nnodes=1, num_local_procs=8, node_rank=0
+[2026-12-15 12:49:41,384] [INFO] [launch.py:169:main] global_rank_mapping=defaultdict(<class 'list'>, {'localhost': [0, 1, 2, 3, 4, 5, 6, 7]})
+[2026-12-15 12:49:41,384] [INFO] [launch.py:170:main] dist_world_size=8
+[2026-12-15 12:49:41,384] [INFO] [launch.py:174:main] Setting ASCEND_RT_VISIBLE_DEVICES=8,9,10,11,12,13,14,15
+[2026-12-15 12:49:41,414] [INFO] [launch.py:245:main] process 2832194 spawned with command: ['numactl', '-m', '0', '-C', '0-39', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 12:49:41,436] [INFO] [launch.py:245:main] process 2832197 spawned with command: ['numactl', '-m', '1', '-C', '40-79', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 12:49:41,452] [INFO] [launch.py:245:main] process 2832200 spawned with command: ['numactl', '-m', '2', '-C', '80-119', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 12:49:41,468] [INFO] [launch.py:245:main] process 2832203 spawned with command: ['numactl', '-m', '3', '-C', '120-159', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 12:49:41,484] [INFO] [launch.py:245:main] process 2832206 spawned with command: ['numactl', '-m', '4', '-C', '160-199', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 12:49:41,500] [INFO] [launch.py:245:main] process 2832209 spawned with command: ['numactl', '-m', '5', '-C', '200-239', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 12:49:41,516] [INFO] [launch.py:245:main] process 2832212 spawned with command: ['numactl', '-m', '6', '-C', '240-279', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 12:49:41,531] [INFO] [launch.py:245:main] process 2832215 spawned with command: ['numactl', '-m', '7', '-C', '280-319', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[W1215 12:49:45.544417184 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-reg kpage=4kB mmu=4kB anon_huge=1.0078
+BUFFER random seed=0
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m torch-pin kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 2m native-reg kpage=4kB mmu=4kB anon_huge=1.0078
+BUFFER random seed=0
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+BUFFER random seed=0
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m torch-pin kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-reg kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-reg kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-reg kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-reg kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 2m torch-pin kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 2m torch-pin kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 2m torch-pin kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 2m torch-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-reg kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 2m torch-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-reg kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 2m torch-pin kpage=4kB mmu=4kB anon_huge=0.0000
+h2d pageable 40.79 GB/s wall
+h2d pageable 41.63 GB/s wall
+h2d pageable 36.71 GB/s wall
+h2d pageable 36.83 GB/s wall
+h2d pageable 35.70 GB/s wall
+h2d pageable 34.82 GB/s wall
+h2d pageable 39.18 GB/s wall
+h2d pageable 35.53 GB/s wall
+h2d native-reg 39.21 GB/s wall
+h2d native-reg 30.62 GB/s wall
+h2d native-pin 96.99 GB/s wall
+h2d native-reg 29.57 GB/s wall
+h2d native-pin 108.28 GB/s wall
+h2d native-pin 105.67 GB/s wall
+h2d native-reg 23.42 GB/s wall
+h2d native-reg 22.72 GB/s wall
+h2d native-reg 22.70 GB/s wall
+h2d native-pin 102.03 GB/s wall
+h2d native-reg 19.60 GB/s wall
+h2d native-pin 101.26 GB/s wall
+h2d native-pin 104.50 GB/s wall
+h2d native-reg 18.62 GB/s wall
+h2d native-pin 104.40 GB/s wall
+h2d native-pin 106.09 GB/s wall
+h2d torch-pin 35.42 GB/s wall
+h2d torch-pin 32.91 GB/s wall
+h2d torch-pin 50.89 GB/s wall
+h2d torch-pin 22.41 GB/s wall
+h2d torch-pin 39.19 GB/s wall
+h2d torch-pin 34.96 GB/s wall
+h2d torch-pin 50.36 GB/s wall
+h2d torch-pin 52.48 GB/s wall
+d2h pageable 35.96 GB/s wall
+d2h pageable 34.84 GB/s wall
+d2h pageable 35.69 GB/s wall
+d2h pageable 35.30 GB/s wall
+d2h pageable 34.22 GB/s wall
+d2h pageable 35.48 GB/s wall
+d2h pageable 35.74 GB/s wall
+d2h pageable 34.84 GB/s wall
+d2h native-reg 37.26 GB/s wall
+d2h native-reg 36.84 GB/s wall
+d2h native-reg 37.35 GB/s wall
+d2h native-reg 36.13 GB/s wall
+d2h native-reg 36.36 GB/s wall
+d2h native-reg 36.75 GB/s wall
+d2h native-reg 37.21 GB/s wall
+d2h native-reg 35.11 GB/s wall
+d2h native-pin 37.05 GB/s wall
+d2h native-pin 36.84 GB/s wall
+d2h native-pin 37.37 GB/s wall
+d2h native-pin 36.08 GB/s wall
+d2h native-pin 36.51 GB/s wall
+d2h native-pin 36.65 GB/s wall
+d2h native-pin 37.30 GB/s wall
+d2h native-pin 36.30 GB/s wall
+d2h torch-pin 37.05 GB/s wall
+d2h torch-pin 36.84 GB/s wall
+d2h torch-pin 37.38 GB/s wall
+d2h torch-pin 36.09 GB/s wall
+d2h torch-pin 36.86 GB/s wall
+d2h torch-pin 39.88 GB/s wall
+d2h torch-pin 36.63 GB/s wall
+d2h torch-pin 37.13 GB/s wall
+[2026-12-15 12:50:11,758] [INFO] [launch.py:285:main] Process 2832212 exits successfully.
+[2026-12-15 12:50:12,759] [INFO] [launch.py:285:main] Process 2832200 exits successfully.
+[2026-12-15 12:50:12,759] [INFO] [launch.py:285:main] Process 2832203 exits successfully.
+[2026-12-15 12:50:12,760] [INFO] [launch.py:285:main] Process 2832197 exits successfully.
+[2026-12-15 12:50:12,760] [INFO] [launch.py:285:main] Process 2832215 exits successfully.
+[2026-12-15 12:50:12,760] [INFO] [launch.py:285:main] Process 2832194 exits successfully.
+[2026-12-15 12:50:13,761] [INFO] [launch.py:285:main] Process 2832209 exits successfully.
+[2026-12-15 12:50:14,763] [INFO] [launch.py:285:main] Process 2832206 exits successfully.

@@ -122,10 +122,12 @@ all published 4 KiB rows use this mode. `BUFFER_MODE=constant` fills with
 pageable 30.20/30.39 -> native 109.42/41.54 GB/s (H2D/D2H, 2026-12-15 median
 of 3); eight-die pageable 16.73/14.72 -> native 103.32/38.34 GB/s per NPU
 (2026-12-11 median of 3).
-The earlier 2 MiB pageable controlled check (constant buffer) is faster
-(58.95/43.09 single, 36.91/35.05 eight), but the native-pinned buffer is a
-4 KiB allocator, so those are a page-size sensitivity, not a same-page pin
-speedup.
+The 2 MiB random-buffer checks (3 reps; 2026-12-15) measured pageable
+55.27/40.33 single (native 109.55/41.55) and 37.30/35.39 eight (native
+104.49/36.73 per die). The native-pinned buffer is a 4 KiB allocator, so those
+are a page-size sensitivity, not a same-page pin speedup. The earlier
+constant-buffer controlled 2 MiB record is archived as
+`single_2m_h2d_2026-12-11.json` with `buffer_mode: constant`.
 
 ## H200 rows
 

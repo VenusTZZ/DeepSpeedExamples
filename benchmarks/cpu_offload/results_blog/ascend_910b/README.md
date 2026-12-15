@@ -51,10 +51,10 @@ BUFFER_MODE=random SEED=0 MODE=4k SCOPE=all    npu_bench/h2d_d2h_npu.sh
 ```
 
 `copy_wall_npu.py` defaults to `BUFFER_MODE=random` (`h.normal_()`, CPU seed
-`SEED=0`). Both the single-device and eight-die 4 KiB rows use random buffers.
-`BUFFER_MODE=constant` (`h.fill_(1.0)`) remains available for diagnostics; the
-single 2 MiB sensitivity record below was captured by the earlier controlled
-constant-buffer check and is labelled `buffer_mode: constant`.
+`SEED=0`). The published 4 KiB rows and the 2 MiB sensitivity checks use random
+buffers. `BUFFER_MODE=constant` (`h.fill_(1.0)`) remains available for
+diagnostics; the earlier 2026-12-11 constant-buffer controlled 2 MiB record is
+retained below with `buffer_mode: constant`.
 
 ### Saved-activation launcher check
 
@@ -110,9 +110,12 @@ checkpoint bench emits `numerics_valid` and `loss` (an example raw log is in
   current single-device 4 KiB row (random buffers, `SEED=0`, 3 reps);
   `eight_die_4k_2026-12-11.json` records the eight-die 4 KiB row
   (`buffer_mode: random`, `seed: null` because the archived 2026-12-11 runs
-  called `h.normal_()` without an explicit seed). `single_2m_h2d_2026-12-11.json`
-  is the earlier controlled 2 MiB sensitivity check (`buffer_mode: constant`).
+  called `h.normal_()` without an explicit seed). The random-buffer 2 MiB
+  checks are `single_2m_random_seed0_2026-12-15.json` and
+  `eight_die_2m_random_seed0_2026-12-15.json` (3 reps each, raw logs in the
+  matching directories). `single_2m_h2d_2026-12-11.json` is the earlier
+  constant-buffer controlled 2 MiB record (`buffer_mode: constant`, 1 rep).
   Earlier raw `copy_wall_npu.py` logs from 2026-11-27/28 are retained as stdout
-  examples; the unused constant-buffer eight-die group was removed.
+  examples; the unused constant-buffer eight-die 4K group was removed.
 - `activation_numerics_example/`: one archived activation-checkpoint raw log
   showing the `loss` and `numerics_valid` fields for the same benchmark family.
