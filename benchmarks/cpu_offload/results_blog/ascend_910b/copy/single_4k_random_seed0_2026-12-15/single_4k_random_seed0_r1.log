@@ -1,0 +1,24 @@
+[2026-12-15 12:38:33,771] [WARNING] [runner.py:214:fetch_hostfile] Unable to find hostfile, will proceed with training with local resources only.
+Detected VISIBLE_DEVICES=15 but ignoring it because one or several of --include/--exclude/--num_gpus/--num_nodes cl args were used. If you want to use CUDA_VISIBLE_DEVICES don't pass any of these arguments to deepspeed.
+[2026-12-15 12:38:33,771] [INFO] [runner.py:618:main] cmd = /home/wxs/miniconda/envs/tzzcann/bin/python3.10 -u -m deepspeed.launcher.launch --world_info=eyJsb2NhbGhvc3QiOiBbMTVdfQ== --master_addr=127.0.0.1 --master_port=29500 --no_python --no_local_rank --enable_each_rank_log=None --bind_cores_to_rank --bind_core_list=0-39 --log_level=info /home/wxs/miniconda/envs/tzzcann/bin/python3 /home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py
+[2026-12-15 12:38:36,702] [INFO] [launch.py:152:main] WORLD INFO DICT: {'localhost': [15]}
+[2026-12-15 12:38:36,702] [INFO] [launch.py:158:main] nnodes=1, num_local_procs=1, node_rank=0
+[2026-12-15 12:38:36,702] [INFO] [launch.py:169:main] global_rank_mapping=defaultdict(<class 'list'>, {'localhost': [0]})
+[2026-12-15 12:38:36,702] [INFO] [launch.py:170:main] dist_world_size=1
+[2026-12-15 12:38:36,702] [INFO] [launch.py:174:main] Setting ASCEND_RT_VISIBLE_DEVICES=15
+[2026-12-15 12:38:36,713] [INFO] [launch.py:245:main] process 2741774 spawned with command: ['numactl', '-m', '0', '-C', '0-39', '/home/wxs/miniconda/envs/tzzcann/bin/python3', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[W1215 12:38:40.829657288 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+BUFFER random seed=0
+MODE 4k pageable kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 4k native-reg kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 4k native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 4k torch-pin kpage=4kB mmu=4kB anon_huge=0.0000
+h2d pageable 30.96 GB/s wall
+h2d native-reg 15.93 GB/s wall
+h2d native-pin 109.42 GB/s wall
+h2d torch-pin 57.00 GB/s wall
+d2h pageable 30.94 GB/s wall
+d2h native-reg 18.44 GB/s wall
+d2h native-pin 41.55 GB/s wall
+d2h torch-pin 41.54 GB/s wall
+[2026-12-15 12:39:12,745] [INFO] [launch.py:285:main] Process 2741774 exits successfully.

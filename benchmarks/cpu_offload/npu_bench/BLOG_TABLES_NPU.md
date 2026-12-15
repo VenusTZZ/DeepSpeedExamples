@@ -110,21 +110,22 @@ The three columns use different denominators; run all arms for the row:
 
 | Table row | Ascend value | Command |
 |---|---:|---|
-| Host to device, single | 5.4× | `BUFFER_MODE=constant MODE=4k SCOPE=single npu_bench/h2d_d2h_npu.sh` |
+| Host to device, single | 3.6× | `BUFFER_MODE=random SEED=0 MODE=4k SCOPE=single npu_bench/h2d_d2h_npu.sh` |
 | Host to device, 8 NPU dies | 6.2× | `BUFFER_MODE=random SEED=0 MODE=4k SCOPE=all npu_bench/h2d_d2h_npu.sh` |
-| Device to host, single | 2.7× | `BUFFER_MODE=constant MODE=4k SCOPE=single npu_bench/h2d_d2h_npu.sh` |
+| Device to host, single | 1.4× | `BUFFER_MODE=random SEED=0 MODE=4k SCOPE=single npu_bench/h2d_d2h_npu.sh` |
 | Device to host, 8 NPU dies | 2.6× | `BUFFER_MODE=random SEED=0 MODE=4k SCOPE=all npu_bench/h2d_d2h_npu.sh` |
 
 The helper prints all arms. `BUFFER_MODE=random` fills the host buffer with
-standard-normal values (`h.normal_()`) using CPU seed `SEED` (default 0); the
-published 8-die rows use this mode. `BUFFER_MODE=constant` fills with `1.0`
-and is the mode used by the controlled single-device check. At 4 KiB host
-pages, single-device pageable 21.63/16.20 -> native 116.66/44.44 GB/s
-(H2D/D2H); eight-die pageable 16.73/14.72 -> native 103.32/38.34 GB/s per NPU
-(wall clock, smaller-ratio run).
-The 2 MiB pageable arm is faster (58.95/43.09 single, 36.91/35.05 eight), but
-the native-pinned buffer is a 4 KiB allocator, so those are a page-size
-sensitivity, not a same-page pin speedup.
+standard-normal values (`h.normal_()`) using CPU seed `SEED` (default 0);
+all published 4 KiB rows use this mode. `BUFFER_MODE=constant` fills with
+`1.0` and is retained as a diagnostic mode. At 4 KiB host pages, single-device
+pageable 30.20/30.39 -> native 109.42/41.54 GB/s (H2D/D2H, 2026-12-15 median
+of 3); eight-die pageable 16.73/14.72 -> native 103.32/38.34 GB/s per NPU
+(2026-12-11 median of 3).
+The earlier 2 MiB pageable controlled check (constant buffer) is faster
+(58.95/43.09 single, 36.91/35.05 eight), but the native-pinned buffer is a
+4 KiB allocator, so those are a page-size sensitivity, not a same-page pin
+speedup.
 
 ## H200 rows
 

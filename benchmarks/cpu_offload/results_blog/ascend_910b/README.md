@@ -46,13 +46,15 @@ FAMILY=qwen3.5 MULTI=1 ARM=pin npu_bench/saved_activation_offload_npu.sh
 FAMILY=qwen3 npu_bench/model_tensor_offload_npu.sh
 FAMILY=qwen3 PIN=1 npu_bench/activation_offload_npu.sh
 FAMILY=qwen3 ARM=all npu_bench/optimizer_offload_npu.sh
-BUFFER_MODE=constant MODE=4k SCOPE=single npu_bench/h2d_d2h_npu.sh
+BUFFER_MODE=random SEED=0 MODE=4k SCOPE=single npu_bench/h2d_d2h_npu.sh
 BUFFER_MODE=random SEED=0 MODE=4k SCOPE=all    npu_bench/h2d_d2h_npu.sh
 ```
 
 `copy_wall_npu.py` defaults to `BUFFER_MODE=random` (`h.normal_()`, CPU seed
-`SEED=0`). The published eight-die rows use random buffers; the controlled
-single-device rows listed here use `BUFFER_MODE=constant` (`h.fill_(1.0)`).
+`SEED=0`). Both the single-device and eight-die 4 KiB rows use random buffers.
+`BUFFER_MODE=constant` (`h.fill_(1.0)`) remains available for diagnostics; the
+single 2 MiB sensitivity record below was captured by the earlier controlled
+constant-buffer check and is labelled `buffer_mode: constant`.
 
 ### Saved-activation launcher check
 
@@ -103,15 +105,14 @@ checkpoint bench emits `numerics_valid` and `loss` (an example raw log is in
 - `oom_logs/`: raw `NPU out of memory` logs from the capacity-wall smoke tests
   (activation Qwen3-4B at dense 65536 and Qwen3.5-4B at dense 32768; these are
   capacity checks, not the published packed 76K/64K rows).
-- `copy/`: JSON records from the controlled 4 KiB and 2 MiB copy checks
-  (`single_4k_h2d_2026-12-11.json`, `single_4k_d2h_2026-12-14.json`,
-  `single_2m_h2d_2026-12-11.json`, `eight_die_4k_2026-12-11.json`), plus
-  archived raw `copy_wall_npu.py` logs from 2026-11-27/28 retained as stdout
-  examples. The JSON records include written-buffer verification
-  (`verify_ok`/`d2h_verify_ok`) and THP coverage; the original Dec 11/14 JSON
-  results are preserved per run and per rep. The eight-die JSON records
-  `buffer_mode: random` and `seed: null` because the 2026-12-11 archived runs
-  called `h.normal_()` without an explicit seed; the unused constant-buffer
-  eight-die group was removed.
+- `copy/`: JSON and raw-log records for the 4 KiB and 2 MiB copy checks.
+  `single_4k_random_seed0_2026-12-15.json` with its raw logs and summary is the
+  current single-device 4 KiB row (random buffers, `SEED=0`, 3 reps);
+  `eight_die_4k_2026-12-11.json` records the eight-die 4 KiB row
+  (`buffer_mode: random`, `seed: null` because the archived 2026-12-11 runs
+  called `h.normal_()` without an explicit seed). `single_2m_h2d_2026-12-11.json`
+  is the earlier controlled 2 MiB sensitivity check (`buffer_mode: constant`).
+  Earlier raw `copy_wall_npu.py` logs from 2026-11-27/28 are retained as stdout
+  examples; the unused constant-buffer eight-die group was removed.
 - `activation_numerics_example/`: one archived activation-checkpoint raw log
   showing the `loss` and `numerics_valid` fields for the same benchmark family.
