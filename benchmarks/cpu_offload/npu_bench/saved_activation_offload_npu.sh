@@ -2,11 +2,13 @@
 # Blog rows: Saved-activation offload, Ascend 910B.
 #
 # Single device (SINGLE=1, default), CPU Adam, native pin, 10 steps / 1 warmup:
-#   Qwen3-4B    12K, manifest Qwen34B_12288_manifest.json
-#   Qwen3.5-4B  12K, manifest Qwen354B_12288_manifest_cal.json
+#   Qwen3-4B    12K, manifest defaults to Qwen34B_12288_manifest.json
+#   Qwen3.5-4B  12K, manifest defaults to Qwen354B_12288_manifest_cal.json
 # Multi device (MULTI=1), GPU Adam, 5 warmups, ARM=untuned|numa|pin|pin_unbound:
-#   Qwen3-4B    8K, manifest Qwen34B_8192_manifest.json
-#   Qwen3.5-4B  8K, manifest Qwen354B_8192_manifest_cal.json
+#   Qwen3-4B    8K, manifest defaults to Qwen34B_8192_manifest.json
+#   Qwen3.5-4B  8K, manifest defaults to Qwen354B_8192_manifest_cal.json
+# Manifests are generated locally by bench_npu.py discovery and are not
+# committed; prepare multi-device manifests with --prepare-seqs and set MANIFEST.
 #
 # Usage:
 #   FAMILY=qwen3   PIN=1 npu_bench/saved_activation_offload_npu.sh

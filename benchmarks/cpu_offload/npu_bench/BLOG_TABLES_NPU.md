@@ -64,14 +64,18 @@ Exact single-device parameters:
   (1.01×), 60.10 GB reserved peak.
 - **Saved, Qwen3**: 12K, CPU Adam, DeepSpeed launcher `--include localhost:15
   --bind_cores_to_rank --bind_core_list=0-39 --no_local_rank` (`OMP_NUM_THREADS=40`),
-  native pin, manifest
-  `results_blog/ascend_910b/Qwen34B_12288_manifest.json`,
-  10 steps / 1 warmup; measured 7.034 -> 5.814 s (1.21×), 40.90 GB reserved peak.
+  native pin, 10 steps / 1 warmup; measured 7.034 -> 5.814 s (1.21×),
+  40.90 GB reserved peak.
 - **Saved, Qwen3.5**: 12K, CPU Adam, DeepSpeed launcher `--include localhost:15
   --bind_cores_to_rank --bind_core_list=0-39 --no_local_rank` (`OMP_NUM_THREADS=40`),
-  native pin, manifest
-  `results_blog/ascend_910b/Qwen354B_12288_manifest_cal.json`,
-  10 steps / 1 warmup; measured 8.514 -> 7.133 s (1.19×), 61.32 GB reserved peak.
+  native pin, 10 steps / 1 warmup; measured 8.514 -> 7.133 s (1.19×),
+  61.32 GB reserved peak.
+
+Saved-activation manifests are generated locally by `saved_activation_offload/bench_npu.py`
+discovery and are not committed: single-device runs write their default
+`--manifest-out` path on first use, and multi-device runs need a manifest
+prepared once with `--discover-calib-seqs` and `--prepare-seqs` (then passed via
+`MANIFEST=<path>`).
 
 ## Multi-device table (8 Ascend NPU dies)
 
@@ -102,9 +106,9 @@ The three columns use different denominators; run all arms for the row:
   saved-activation uses `OMP_NUM_THREADS=1` in every arm.
 - **Saved**: Qwen3-4B / Qwen3.5-4B, 8K per GPU, GPU Adam (`--zero2-gpu`),
   5 warmups, `--offload-tensors -1 --credits 1 --prefetch 2
-  --credit-timeout-s 180`; manifests `Qwen34B_8192_manifest.json` and
-  `Qwen354B_8192_manifest_cal.json`. `ARM=untuned|numa|pin|pin_unbound`;
-  Pinning = untuned/pin_unbound, NUMA = untuned/numa, All = untuned/pin.
+  --credit-timeout-s 180`; manifests prepared locally as described above.
+  `ARM=untuned|numa|pin|pin_unbound`; Pinning = untuned/pin_unbound,
+  NUMA = untuned/numa, All = untuned/pin.
 
 ## Host-device copy
 
