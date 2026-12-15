@@ -1,0 +1,60 @@
+[copy] rep 1/3
+[2026-12-15 12:55:05,549] [WARNING] [runner.py:214:fetch_hostfile] Unable to find hostfile, will proceed with training with local resources only.
+Detected VISIBLE_DEVICES=15 but ignoring it because one or several of --include/--exclude/--num_gpus/--num_nodes cl args were used. If you want to use CUDA_VISIBLE_DEVICES don't pass any of these arguments to deepspeed.
+[2026-12-15 12:55:05,550] [INFO] [runner.py:618:main] cmd = /home/wxs/miniconda/envs/tzzcann/bin/python3.10 -u -m deepspeed.launcher.launch --world_info=eyJsb2NhbGhvc3QiOiBbMTVdfQ== --master_addr=127.0.0.1 --master_port=29500 --no_python --no_local_rank --enable_each_rank_log=None --bind_cores_to_rank --bind_core_list=0-39 --log_level=info /home/wxs/miniconda/envs/tzzcann/bin/python3 /home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py
+[2026-12-15 12:55:08,557] [INFO] [launch.py:152:main] WORLD INFO DICT: {'localhost': [15]}
+[2026-12-15 12:55:08,557] [INFO] [launch.py:158:main] nnodes=1, num_local_procs=1, node_rank=0
+[2026-12-15 12:55:08,557] [INFO] [launch.py:169:main] global_rank_mapping=defaultdict(<class 'list'>, {'localhost': [0]})
+[2026-12-15 12:55:08,557] [INFO] [launch.py:170:main] dist_world_size=1
+[2026-12-15 12:55:08,557] [INFO] [launch.py:174:main] Setting ASCEND_RT_VISIBLE_DEVICES=15
+[2026-12-15 12:55:08,566] [INFO] [launch.py:245:main] process 2876035 spawned with command: ['numactl', '-m', '0', '-C', '0-39', '/home/wxs/miniconda/envs/tzzcann/bin/python3', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[W1215 12:55:12.706269117 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+BUFFER random seed=0
+MODE 4k pageable kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 4k native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+h2d pageable 28.31 GB/s wall 28.31 GB/s event
+d2h pageable 27.95 GB/s wall 27.95 GB/s event
+h2d native-pin 117.49 GB/s wall 117.49 GB/s event
+d2h native-pin 44.59 GB/s wall 44.59 GB/s event
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 44.59, "event_total_s": 24.0791015625, "wall_gbps": 44.59, "wall_total_s": 24.07935900699522}, "d2h_verify_ok": true, "h2d": {"event_gbps": 117.49, "event_total_s": 9.1387763671875, "wall_gbps": 117.49, "wall_total_s": 9.138938998003141}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 27.95, "event_total_s": 7.6841943359375, "wall_gbps": 27.95, "wall_total_s": 7.6843345039960695}, "d2h_verify_ok": true, "h2d": {"event_gbps": 28.31, "event_total_s": 7.58545654296875, "wall_gbps": 28.31, "wall_total_s": 7.585748969999258}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}}, "buffer_mode": "random", "device": "npu:0", "nbytes": 268435456, "page_mode": "4k", "rep": 1, "seed": 0, "size_mib": 256, "visible": "15", "warmup": 20}
+[2026-12-15 12:56:06,627] [INFO] [launch.py:285:main] Process 2876035 exits successfully.
+[copy] rep 2/3
+[2026-12-15 12:56:12,580] [WARNING] [runner.py:214:fetch_hostfile] Unable to find hostfile, will proceed with training with local resources only.
+Detected VISIBLE_DEVICES=15 but ignoring it because one or several of --include/--exclude/--num_gpus/--num_nodes cl args were used. If you want to use CUDA_VISIBLE_DEVICES don't pass any of these arguments to deepspeed.
+[2026-12-15 12:56:12,581] [INFO] [runner.py:618:main] cmd = /home/wxs/miniconda/envs/tzzcann/bin/python3.10 -u -m deepspeed.launcher.launch --world_info=eyJsb2NhbGhvc3QiOiBbMTVdfQ== --master_addr=127.0.0.1 --master_port=29500 --no_python --no_local_rank --enable_each_rank_log=None --bind_cores_to_rank --bind_core_list=0-39 --log_level=info /home/wxs/miniconda/envs/tzzcann/bin/python3 /home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py
+[2026-12-15 12:56:15,552] [INFO] [launch.py:152:main] WORLD INFO DICT: {'localhost': [15]}
+[2026-12-15 12:56:15,552] [INFO] [launch.py:158:main] nnodes=1, num_local_procs=1, node_rank=0
+[2026-12-15 12:56:15,552] [INFO] [launch.py:169:main] global_rank_mapping=defaultdict(<class 'list'>, {'localhost': [0]})
+[2026-12-15 12:56:15,552] [INFO] [launch.py:170:main] dist_world_size=1
+[2026-12-15 12:56:15,552] [INFO] [launch.py:174:main] Setting ASCEND_RT_VISIBLE_DEVICES=15
+[2026-12-15 12:56:15,562] [INFO] [launch.py:245:main] process 2884529 spawned with command: ['numactl', '-m', '0', '-C', '0-39', '/home/wxs/miniconda/envs/tzzcann/bin/python3', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[W1215 12:56:19.703429724 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+BUFFER random seed=0
+MODE 4k pageable kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 4k native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+h2d pageable 28.25 GB/s wall 28.26 GB/s event
+d2h pageable 27.97 GB/s wall 27.97 GB/s event
+h2d native-pin 117.48 GB/s wall 117.49 GB/s event
+d2h native-pin 44.60 GB/s wall 44.60 GB/s event
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 44.6, "event_total_s": 24.076220703125, "wall_gbps": 44.6, "wall_total_s": 24.076478789997054}, "d2h_verify_ok": true, "h2d": {"event_gbps": 117.49, "event_total_s": 9.1392490234375, "wall_gbps": 117.48, "wall_total_s": 9.13940618300694}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 27.97, "event_total_s": 7.67766748046875, "wall_gbps": 27.97, "wall_total_s": 7.677806056992267}, "d2h_verify_ok": true, "h2d": {"event_gbps": 28.26, "event_total_s": 7.60018701171875, "wall_gbps": 28.25, "wall_total_s": 7.600499868000043}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}}, "buffer_mode": "random", "device": "npu:0", "nbytes": 268435456, "page_mode": "4k", "rep": 2, "seed": 0, "size_mib": 256, "visible": "15", "warmup": 20}
+[2026-12-15 12:57:13,622] [INFO] [launch.py:285:main] Process 2884529 exits successfully.
+[copy] rep 3/3
+[2026-12-15 12:57:19,135] [WARNING] [runner.py:214:fetch_hostfile] Unable to find hostfile, will proceed with training with local resources only.
+Detected VISIBLE_DEVICES=15 but ignoring it because one or several of --include/--exclude/--num_gpus/--num_nodes cl args were used. If you want to use CUDA_VISIBLE_DEVICES don't pass any of these arguments to deepspeed.
+[2026-12-15 12:57:19,136] [INFO] [runner.py:618:main] cmd = /home/wxs/miniconda/envs/tzzcann/bin/python3.10 -u -m deepspeed.launcher.launch --world_info=eyJsb2NhbGhvc3QiOiBbMTVdfQ== --master_addr=127.0.0.1 --master_port=29500 --no_python --no_local_rank --enable_each_rank_log=None --bind_cores_to_rank --bind_core_list=0-39 --log_level=info /home/wxs/miniconda/envs/tzzcann/bin/python3 /home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py
+[2026-12-15 12:57:22,106] [INFO] [launch.py:152:main] WORLD INFO DICT: {'localhost': [15]}
+[2026-12-15 12:57:22,106] [INFO] [launch.py:158:main] nnodes=1, num_local_procs=1, node_rank=0
+[2026-12-15 12:57:22,106] [INFO] [launch.py:169:main] global_rank_mapping=defaultdict(<class 'list'>, {'localhost': [0]})
+[2026-12-15 12:57:22,107] [INFO] [launch.py:170:main] dist_world_size=1
+[2026-12-15 12:57:22,107] [INFO] [launch.py:174:main] Setting ASCEND_RT_VISIBLE_DEVICES=15
+[2026-12-15 12:57:22,116] [INFO] [launch.py:245:main] process 2893079 spawned with command: ['numactl', '-m', '0', '-C', '0-39', '/home/wxs/miniconda/envs/tzzcann/bin/python3', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[W1215 12:57:25.233819163 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+BUFFER random seed=0
+MODE 4k pageable kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 4k native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+h2d pageable 28.52 GB/s wall 28.52 GB/s event
+d2h pageable 28.16 GB/s wall 28.16 GB/s event
+h2d native-pin 117.54 GB/s wall 117.54 GB/s event
+d2h native-pin 44.60 GB/s wall 44.60 GB/s event
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 44.6, "event_total_s": 24.074080078125, "wall_gbps": 44.6, "wall_total_s": 24.074345157001517}, "d2h_verify_ok": true, "h2d": {"event_gbps": 117.54, "event_total_s": 9.135134765625, "wall_gbps": 117.54, "wall_total_s": 9.13530025401269}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 28.16, "event_total_s": 7.626263671875, "wall_gbps": 28.16, "wall_total_s": 7.626404325987096}, "d2h_verify_ok": true, "h2d": {"event_gbps": 28.52, "event_total_s": 7.52937451171875, "wall_gbps": 28.52, "wall_total_s": 7.529684576002182}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}}, "buffer_mode": "random", "device": "npu:0", "nbytes": 268435456, "page_mode": "4k", "rep": 3, "seed": 0, "size_mib": 256, "visible": "15", "warmup": 20}
+[2026-12-15 12:58:20,172] [INFO] [launch.py:285:main] Process 2893079 exits successfully.

@@ -1,58 +1,90 @@
 {
-  "source": "copy_wall_npu.py single-device 4K runs, 2026-12-15, Phy-ID 15, node-0 binding, 256 MiB, 3 reps; host buffers initialized with standard-normal random values (h.normal_()) using SEED=0",
+  "source": "controlled copy_wall_npu.py single 4k runs, 2026-12-15, 256 MiB, 3 fresh-process reps, random host buffers (h.normal_) with SEED=0; pageable 800 iters, native-pin 4000 iters; event+wall timing; actual pinned/registered buffers initialized after allocation and verified in H2D and D2H; GB/s = bytes * iters / seconds / 1e9",
   "buffer_mode": "random",
   "seed": 0,
   "page_mode": "4k",
   "scope": "single",
   "size_mib": 256,
-  "iters": 400,
-  "runs": [
-    {
-      "rep": 1,
-      "h2d_pageable_gbps": 30.96,
-      "h2d_native_pin_gbps": 109.42,
-      "h2d_native_reg_gbps": 15.93,
-      "h2d_torch_pin_gbps": 57.0,
-      "d2h_pageable_gbps": 30.94,
-      "d2h_native_pin_gbps": 41.55,
-      "d2h_native_reg_gbps": 18.44,
-      "d2h_torch_pin_gbps": 41.54
+  "warmup": 20,
+  "repeats": 3,
+  "arms": {
+    "native-pin": {
+      "iters": 4000,
+      "h2d": {
+        "per_rep_rank_medians_wall_gbps": [
+          117.49,
+          117.48,
+          117.54
+        ],
+        "per_rep_rank_medians_event_gbps": [
+          117.49,
+          117.49,
+          117.54
+        ],
+        "wall_gbps_median": 117.49,
+        "event_gbps_median": 117.49
+      },
+      "d2h": {
+        "per_rep_rank_medians_wall_gbps": [
+          44.59,
+          44.6,
+          44.6
+        ],
+        "per_rep_rank_medians_event_gbps": [
+          44.59,
+          44.6,
+          44.6
+        ],
+        "wall_gbps_median": 44.6,
+        "event_gbps_median": 44.6
+      },
+      "init_ok": true,
+      "h2d_verify_ok": true,
+      "d2h_verify_ok": true,
+      "thp_fractions": [
+        0.0
+      ]
     },
-    {
-      "rep": 2,
-      "h2d_pageable_gbps": 30.2,
-      "h2d_native_pin_gbps": 109.3,
-      "h2d_native_reg_gbps": 15.42,
-      "h2d_torch_pin_gbps": 56.93,
-      "d2h_pageable_gbps": 30.39,
-      "d2h_native_pin_gbps": 41.51,
-      "d2h_native_reg_gbps": 16.43,
-      "d2h_torch_pin_gbps": 41.54
-    },
-    {
-      "rep": 3,
-      "h2d_pageable_gbps": 22.4,
-      "h2d_native_pin_gbps": 109.55,
-      "h2d_native_reg_gbps": 13.25,
-      "h2d_torch_pin_gbps": 57.04,
-      "d2h_pageable_gbps": 22.09,
-      "d2h_native_pin_gbps": 41.54,
-      "d2h_native_reg_gbps": 12.3,
-      "d2h_torch_pin_gbps": 41.52
+    "pageable": {
+      "iters": 800,
+      "h2d": {
+        "per_rep_rank_medians_wall_gbps": [
+          28.31,
+          28.25,
+          28.52
+        ],
+        "per_rep_rank_medians_event_gbps": [
+          28.31,
+          28.26,
+          28.52
+        ],
+        "wall_gbps_median": 28.31,
+        "event_gbps_median": 28.31
+      },
+      "d2h": {
+        "per_rep_rank_medians_wall_gbps": [
+          27.95,
+          27.97,
+          28.16
+        ],
+        "per_rep_rank_medians_event_gbps": [
+          27.95,
+          27.97,
+          28.16
+        ],
+        "wall_gbps_median": 27.97,
+        "event_gbps_median": 27.97
+      },
+      "init_ok": true,
+      "h2d_verify_ok": true,
+      "d2h_verify_ok": true,
+      "thp_fractions": [
+        0.0
+      ]
     }
-  ],
-  "medians": {
-    "h2d_pageable_gbps": 30.2,
-    "h2d_native_pin_gbps": 109.42,
-    "h2d_native_reg_gbps": 15.42,
-    "h2d_torch_pin_gbps": 57.0,
-    "d2h_pageable_gbps": 30.39,
-    "d2h_native_pin_gbps": 41.54,
-    "d2h_native_reg_gbps": 16.43,
-    "d2h_torch_pin_gbps": 41.54
   },
-  "ratios": {
-    "h2d_native_pin_over_pageable": 3.623,
-    "d2h_native_pin_over_pageable": 1.367
+  "ratios_wall_median": {
+    "h2d_native_pin_over_pageable": 4.15,
+    "d2h_native_pin_over_pageable": 1.595
   }
 }

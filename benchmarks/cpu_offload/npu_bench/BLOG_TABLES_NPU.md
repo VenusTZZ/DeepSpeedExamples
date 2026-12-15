@@ -110,22 +110,25 @@ The three columns use different denominators; run all arms for the row:
 
 | Table row | Ascend value | Command |
 |---|---:|---|
-| Host to device, single | 3.6× | `BUFFER_MODE=random SEED=0 MODE=4k SCOPE=single npu_bench/h2d_d2h_npu.sh` |
-| Host to device, 8 NPU dies | 6.2× | `BUFFER_MODE=random SEED=0 MODE=4k SCOPE=all npu_bench/h2d_d2h_npu.sh` |
-| Device to host, single | 1.4× | `BUFFER_MODE=random SEED=0 MODE=4k SCOPE=single npu_bench/h2d_d2h_npu.sh` |
-| Device to host, 8 NPU dies | 2.6× | `BUFFER_MODE=random SEED=0 MODE=4k SCOPE=all npu_bench/h2d_d2h_npu.sh` |
+| Host to device, single | 4.2× | `BUFFER_MODE=random SEED=0 MODE=4k SCOPE=single npu_bench/h2d_d2h_npu.sh` |
+| Host to device, 8 NPU dies | 5.2× | `BUFFER_MODE=random SEED=0 MODE=4k SCOPE=all npu_bench/h2d_d2h_npu.sh` |
+| Device to host, single | 1.6× | `BUFFER_MODE=random SEED=0 MODE=4k SCOPE=single npu_bench/h2d_d2h_npu.sh` |
+| Device to host, 8 NPU dies | 3.5× | `BUFFER_MODE=random SEED=0 MODE=4k SCOPE=all npu_bench/h2d_d2h_npu.sh` |
 
-The helper prints all arms. `BUFFER_MODE=random` fills the host buffer with
-standard-normal values (`h.normal_()`) using CPU seed `SEED` (default 0);
-all published 4 KiB rows use this mode. `BUFFER_MODE=constant` fills with
-`1.0` and is retained as a diagnostic mode. At 4 KiB host pages, single-device
-pageable 30.20/30.39 -> native 109.42/41.54 GB/s (H2D/D2H, 2026-12-15 median
-of 3); eight-die pageable 16.73/14.72 -> native 103.32/38.34 GB/s per NPU
-(2026-12-11 median of 3).
-The 2 MiB random-buffer checks (3 reps; 2026-12-15) measured pageable
-55.27/40.33 single (native 109.55/41.55) and 37.30/35.39 eight (native
-104.49/36.73 per die). The native-pinned buffer is a 4 KiB allocator, so those
-are a page-size sensitivity, not a same-page pin speedup. The earlier
+The helper defaults to `ARMS=pageable,native-pin` (`ARMS=all` also runs
+native-reg and torch-pin), `ITERS_PAGEABLE=800`, `ITERS_PINNED=4000`,
+`WARMUP=20`, and `BUFFER_MODE=random` with CPU seed `SEED=0`
+(`h.normal_()`; `BUFFER_MODE=constant` uses `h.fill_(1.0)`). It writes the
+actual host buffers after allocation, verifies both H2D and D2H, records
+event and wall timing, and emits `COPYRESULT=` JSON. The wrapper runs
+`REPEATS=3` fresh processes by default; output rates use
+`nbytes * iters / seconds / 1e9` (GB/s). At 4 KiB host pages, single-device
+median of 3 is pageable 28.31/27.97 -> native-pin 117.49/44.60 GB/s (H2D/D2H);
+eight-die median of 3 is pageable 11.39/11.30 -> native-pin 59.50/39.39 GB/s
+per die. The 2 MiB random-buffer checks (median of 3) are pageable 59.69/43.16
+-> native 117.53/44.60 single and pageable 39.77/37.27 -> native 59.72/39.39
+per die for eight; the native-pinned buffer is a 4 KiB allocator, so those are
+a page-size sensitivity, not a same-page pin speedup. The earlier
 constant-buffer controlled 2 MiB record is archived as
 `single_2m_h2d_2026-12-11.json` with `buffer_mode: constant`.
 

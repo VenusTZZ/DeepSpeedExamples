@@ -1,0 +1,294 @@
+[copy] rep 1/3
+[2026-12-15 13:17:32,941] [WARNING] [runner.py:214:fetch_hostfile] Unable to find hostfile, will proceed with training with local resources only.
+Detected VISIBLE_DEVICES=8,9,10,11,12,13,14,15 but ignoring it because one or several of --include/--exclude/--num_gpus/--num_nodes cl args were used. If you want to use CUDA_VISIBLE_DEVICES don't pass any of these arguments to deepspeed.
+[2026-12-15 13:17:32,941] [INFO] [runner.py:618:main] cmd = /home/wxs/miniconda/envs/tzzcann/bin/python3.10 -u -m deepspeed.launcher.launch --world_info=eyJsb2NhbGhvc3QiOiBbOCwgOSwgMTAsIDExLCAxMiwgMTMsIDE0LCAxNV19 --master_addr=127.0.0.1 --master_port=29500 --no_local_rank --enable_each_rank_log=None --bind_cores_to_rank --log_level=info /home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py
+[2026-12-15 13:17:35,906] [INFO] [launch.py:152:main] WORLD INFO DICT: {'localhost': [8, 9, 10, 11, 12, 13, 14, 15]}
+[2026-12-15 13:17:35,907] [INFO] [launch.py:158:main] nnodes=1, num_local_procs=8, node_rank=0
+[2026-12-15 13:17:35,907] [INFO] [launch.py:169:main] global_rank_mapping=defaultdict(<class 'list'>, {'localhost': [0, 1, 2, 3, 4, 5, 6, 7]})
+[2026-12-15 13:17:35,907] [INFO] [launch.py:170:main] dist_world_size=8
+[2026-12-15 13:17:35,907] [INFO] [launch.py:174:main] Setting ASCEND_RT_VISIBLE_DEVICES=8,9,10,11,12,13,14,15
+[2026-12-15 13:17:35,925] [INFO] [launch.py:245:main] process 3054130 spawned with command: ['numactl', '-m', '0', '-C', '0-39', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:17:35,942] [INFO] [launch.py:245:main] process 3054139 spawned with command: ['numactl', '-m', '1', '-C', '40-79', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:17:35,958] [INFO] [launch.py:245:main] process 3054142 spawned with command: ['numactl', '-m', '2', '-C', '80-119', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:17:35,974] [INFO] [launch.py:245:main] process 3054145 spawned with command: ['numactl', '-m', '3', '-C', '120-159', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:17:35,990] [INFO] [launch.py:245:main] process 3054148 spawned with command: ['numactl', '-m', '4', '-C', '160-199', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:17:36,007] [INFO] [launch.py:245:main] process 3054151 spawned with command: ['numactl', '-m', '5', '-C', '200-239', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:17:36,023] [INFO] [launch.py:245:main] process 3054154 spawned with command: ['numactl', '-m', '6', '-C', '240-279', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:17:36,040] [INFO] [launch.py:245:main] process 3054157 spawned with command: ['numactl', '-m', '7', '-C', '280-319', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to [Gloo] Rank 7[Gloo] Rank 2 peer ranks. 1 is connected to Expected number of connected peer ranks is :  is connected to 777 peer ranks. 
+ peer ranks. [Gloo] Rank Expected number of connected peer ranks is : Expected number of connected peer ranks is : [Gloo] Rank 677[Gloo] Rank 3 is connected to [Gloo] Rank 
+
+4 is connected to 77 is connected to 7 peer ranks.  is connected to 7 peer ranks. Expected number of connected peer ranks is : 7 peer ranks. Expected number of connected peer ranks is : 7 peer ranks. Expected number of connected peer ranks is : 7
+Expected number of connected peer ranks is : 7
+7
+
+[rank0]:[W1215 13:17:39.293897428 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+h2d pageable 38.72 GB/s wall 38.73 GB/s event
+h2d pageable 43.28 GB/s wall 43.28 GB/s event
+h2d pageable 38.64 GB/s wall 38.64 GB/s event
+d2h pageable 36.59 GB/s wall 36.59 GB/s event
+h2d pageable 38.40 GB/s wall 38.40 GB/s event
+h2d pageable 42.81 GB/s wall 42.81 GB/s event
+d2h pageable 37.28 GB/s wall 37.29 GB/s event
+h2d pageable 41.31 GB/s wall 41.32 GB/s event
+h2d pageable 38.89 GB/s wall 38.90 GB/s event
+d2h pageable 37.29 GB/s wall 37.29 GB/s event
+h2d pageable 40.71 GB/s wall 40.71 GB/s event
+d2h pageable 36.85 GB/s wall 36.85 GB/s event
+d2h pageable 38.24 GB/s wall 38.24 GB/s event
+d2h pageable 37.19 GB/s wall 37.19 GB/s event
+d2h pageable 37.63 GB/s wall 37.63 GB/s event
+d2h pageable 38.18 GB/s wall 38.18 GB/s event
+h2d native-pin 68.20 GB/s wall 68.21 GB/s event
+h2d native-pin 60.52 GB/s wall 60.53 GB/s event
+h2d native-pin 63.18 GB/s wall 63.21 GB/s event
+d2h native-pin 38.39 GB/s wall 38.39 GB/s event
+h2d native-pin 61.29 GB/s wall 61.31 GB/s event
+h2d native-pin 55.23 GB/s wall 55.25 GB/s event
+h2d native-pin 53.57 GB/s wall 53.58 GB/s event
+d2h native-pin 38.50 GB/s wall 38.50 GB/s event
+d2h native-pin 39.42 GB/s wall 39.42 GB/s event
+d2h native-pin 39.60 GB/s wall 39.60 GB/s event
+d2h native-pin 38.90 GB/s wall 38.90 GB/s event
+h2d native-pin 57.95 GB/s wall 57.97 GB/s event
+d2h native-pin 38.90 GB/s wall 38.90 GB/s event
+h2d native-pin 57.63 GB/s wall 57.64 GB/s event
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 38.39, "event_total_s": 27.96745703125, "wall_gbps": 38.39, "wall_total_s": 27.967927620993578}, "d2h_verify_ok": true, "h2d": {"event_gbps": 68.21, "event_total_s": 15.7407822265625, "wall_gbps": 68.2, "wall_total_s": 15.744103834003909}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 36.59, "event_total_s": 5.86841162109375, "wall_gbps": 36.59, "wall_total_s": 5.868583955991198}, "d2h_verify_ok": true, "h2d": {"event_gbps": 38.73, "event_total_s": 5.54471533203125, "wall_gbps": 38.72, "wall_total_s": 5.546502432000125}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:4", "local_rank": 4, "nbytes": 268435456, "page_mode": "2m", "rank": 4, "rep": 1, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+d2h native-pin 39.66 GB/s wall 39.66 GB/s event
+d2h native-pin 40.12 GB/s wall 40.12 GB/s event
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 38.5, "event_total_s": 27.887341796875, "wall_gbps": 38.5, "wall_total_s": 27.887788731997716}, "d2h_verify_ok": true, "h2d": {"event_gbps": 60.53, "event_total_s": 17.740201171875, "wall_gbps": 60.52, "wall_total_s": 17.741551416998846}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 37.29, "event_total_s": 5.75962939453125, "wall_gbps": 37.28, "wall_total_s": 5.759791589996894}, "d2h_verify_ok": true, "h2d": {"event_gbps": 43.28, "event_total_s": 4.961552734375, "wall_gbps": 43.28, "wall_total_s": 4.9618571429891745}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:0", "local_rank": 0, "nbytes": 268435456, "page_mode": "2m", "rank": 0, "rep": 1, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 39.42, "event_total_s": 27.235634765625, "wall_gbps": 39.42, "wall_total_s": 27.235933628006023}, "d2h_verify_ok": true, "h2d": {"event_gbps": 63.21, "event_total_s": 16.98798828125, "wall_gbps": 63.18, "wall_total_s": 16.995036869993783}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 38.24, "event_total_s": 5.61588330078125, "wall_gbps": 38.24, "wall_total_s": 5.616032403006102}, "d2h_verify_ok": true, "h2d": {"event_gbps": 42.81, "event_total_s": 5.016060546875, "wall_gbps": 42.81, "wall_total_s": 5.016353015991626}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:6", "local_rank": 6, "nbytes": 268435456, "page_mode": "2m", "rank": 6, "rep": 1, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 39.6, "event_total_s": 27.114572265625, "wall_gbps": 39.6, "wall_total_s": 27.11497974600934}, "d2h_verify_ok": true, "h2d": {"event_gbps": 61.31, "event_total_s": 17.5143359375, "wall_gbps": 61.29, "wall_total_s": 17.518120944994735}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 37.29, "event_total_s": 5.75846533203125, "wall_gbps": 37.29, "wall_total_s": 5.758617391998996}, "d2h_verify_ok": true, "h2d": {"event_gbps": 38.64, "event_total_s": 5.55733984375, "wall_gbps": 38.64, "wall_total_s": 5.557633731004898}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:2", "local_rank": 2, "nbytes": 268435456, "page_mode": "2m", "rank": 2, "rep": 1, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 38.9, "event_total_s": 27.601794921875, "wall_gbps": 38.9, "wall_total_s": 27.602260801999364}, "d2h_verify_ok": true, "h2d": {"event_gbps": 55.25, "event_total_s": 19.43566796875, "wall_gbps": 55.23, "wall_total_s": 19.442333899991354}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 36.85, "event_total_s": 5.8272021484375, "wall_gbps": 36.85, "wall_total_s": 5.827372958010528}, "d2h_verify_ok": true, "h2d": {"event_gbps": 38.4, "event_total_s": 5.591927734375, "wall_gbps": 38.4, "wall_total_s": 5.5922734110063175}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:5", "local_rank": 5, "nbytes": 268435456, "page_mode": "2m", "rank": 5, "rep": 1, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 38.9, "event_total_s": 27.600943359375, "wall_gbps": 38.9, "wall_total_s": 27.60139787600201}, "d2h_verify_ok": true, "h2d": {"event_gbps": 53.58, "event_total_s": 20.041193359375, "wall_gbps": 53.57, "wall_total_s": 20.043268526002066}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 37.19, "event_total_s": 5.77416552734375, "wall_gbps": 37.19, "wall_total_s": 5.774345046011149}, "d2h_verify_ok": true, "h2d": {"event_gbps": 41.32, "event_total_s": 5.197453125, "wall_gbps": 41.31, "wall_total_s": 5.198345518991118}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:1", "local_rank": 1, "nbytes": 268435456, "page_mode": "2m", "rank": 1, "rep": 1, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 39.66, "event_total_s": 27.072853515625, "wall_gbps": 39.66, "wall_total_s": 27.07319822399586}, "d2h_verify_ok": true, "h2d": {"event_gbps": 57.97, "event_total_s": 18.52353125, "wall_gbps": 57.95, "wall_total_s": 18.529855485990993}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 38.18, "event_total_s": 5.623896484375, "wall_gbps": 38.18, "wall_total_s": 5.624068842007546}, "d2h_verify_ok": true, "h2d": {"event_gbps": 40.71, "event_total_s": 5.27448046875, "wall_gbps": 40.71, "wall_total_s": 5.274799140999676}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:7", "local_rank": 7, "nbytes": 268435456, "page_mode": "2m", "rank": 7, "rep": 1, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 40.12, "event_total_s": 26.76137890625, "wall_gbps": 40.12, "wall_total_s": 26.761786476999987}, "d2h_verify_ok": true, "h2d": {"event_gbps": 57.64, "event_total_s": 18.62767578125, "wall_gbps": 57.63, "wall_total_s": 18.633211930995458}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 37.63, "event_total_s": 5.70674462890625, "wall_gbps": 37.63, "wall_total_s": 5.706897098003537}, "d2h_verify_ok": true, "h2d": {"event_gbps": 38.9, "event_total_s": 5.520982421875, "wall_gbps": 38.89, "wall_total_s": 5.52128951899067}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:3", "local_rank": 3, "nbytes": 268435456, "page_mode": "2m", "rank": 3, "rep": 1, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+[2026-12-15 13:18:45,108] [INFO] [launch.py:285:main] Process 3054130 exits successfully.
+[2026-12-15 13:18:45,108] [INFO] [launch.py:285:main] Process 3054148 exits successfully.
+[2026-12-15 13:18:45,108] [INFO] [launch.py:285:main] Process 3054142 exits successfully.
+[2026-12-15 13:18:45,109] [INFO] [launch.py:285:main] Process 3054151 exits successfully.
+[2026-12-15 13:18:46,110] [INFO] [launch.py:285:main] Process 3054157 exits successfully.
+[2026-12-15 13:18:46,110] [INFO] [launch.py:285:main] Process 3054154 exits successfully.
+[2026-12-15 13:18:46,110] [INFO] [launch.py:285:main] Process 3054139 exits successfully.
+[2026-12-15 13:18:46,111] [INFO] [launch.py:285:main] Process 3054145 exits successfully.
+[copy] rep 2/3
+[2026-12-15 13:18:52,146] [WARNING] [runner.py:214:fetch_hostfile] Unable to find hostfile, will proceed with training with local resources only.
+Detected VISIBLE_DEVICES=8,9,10,11,12,13,14,15 but ignoring it because one or several of --include/--exclude/--num_gpus/--num_nodes cl args were used. If you want to use CUDA_VISIBLE_DEVICES don't pass any of these arguments to deepspeed.
+[2026-12-15 13:18:52,146] [INFO] [runner.py:618:main] cmd = /home/wxs/miniconda/envs/tzzcann/bin/python3.10 -u -m deepspeed.launcher.launch --world_info=eyJsb2NhbGhvc3QiOiBbOCwgOSwgMTAsIDExLCAxMiwgMTMsIDE0LCAxNV19 --master_addr=127.0.0.1 --master_port=29500 --no_local_rank --enable_each_rank_log=None --bind_cores_to_rank --log_level=info /home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py
+[2026-12-15 13:18:55,018] [INFO] [launch.py:152:main] WORLD INFO DICT: {'localhost': [8, 9, 10, 11, 12, 13, 14, 15]}
+[2026-12-15 13:18:55,018] [INFO] [launch.py:158:main] nnodes=1, num_local_procs=8, node_rank=0
+[2026-12-15 13:18:55,018] [INFO] [launch.py:169:main] global_rank_mapping=defaultdict(<class 'list'>, {'localhost': [0, 1, 2, 3, 4, 5, 6, 7]})
+[2026-12-15 13:18:55,018] [INFO] [launch.py:170:main] dist_world_size=8
+[2026-12-15 13:18:55,018] [INFO] [launch.py:174:main] Setting ASCEND_RT_VISIBLE_DEVICES=8,9,10,11,12,13,14,15
+[2026-12-15 13:18:55,039] [INFO] [launch.py:245:main] process 3065148 spawned with command: ['numactl', '-m', '0', '-C', '0-39', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:18:55,056] [INFO] [launch.py:245:main] process 3065151 spawned with command: ['numactl', '-m', '1', '-C', '40-79', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:18:55,073] [INFO] [launch.py:245:main] process 3065154 spawned with command: ['numactl', '-m', '2', '-C', '80-119', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:18:55,090] [INFO] [launch.py:245:main] process 3065157 spawned with command: ['numactl', '-m', '3', '-C', '120-159', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:18:55,106] [INFO] [launch.py:245:main] process 3065160 spawned with command: ['numactl', '-m', '4', '-C', '160-199', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:18:55,123] [INFO] [launch.py:245:main] process 3065163 spawned with command: ['numactl', '-m', '5', '-C', '200-239', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:18:55,139] [INFO] [launch.py:245:main] process 3065166 spawned with command: ['numactl', '-m', '6', '-C', '240-279', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:18:55,156] [INFO] [launch.py:245:main] process 3065169 spawned with command: ['numactl', '-m', '7', '-C', '280-319', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank [Gloo] Rank 6[Gloo] Rank 3 is connected to [Gloo] Rank 4 is connected to 77 is connected to 7 peer ranks.  is connected to 7 peer ranks. Expected number of connected peer ranks is : 7 peer ranks. Expected number of connected peer ranks is : 7 peer ranks. Expected number of connected peer ranks is : 7
+Expected number of connected peer ranks is : 7
+7
+
+[rank0]:[W1215 13:18:58.374372863 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+h2d pageable 38.01 GB/s wall 38.02 GB/s event
+d2h pageable 36.15 GB/s wall 36.15 GB/s event
+h2d pageable 38.84 GB/s wall 38.84 GB/s event
+h2d pageable 42.86 GB/s wall 42.86 GB/s event
+h2d pageable 42.82 GB/s wall 42.82 GB/s event
+d2h pageable 37.62 GB/s wall 37.62 GB/s event
+h2d pageable 37.34 GB/s wall 37.34 GB/s event
+h2d pageable 38.26 GB/s wall 38.26 GB/s event
+d2h pageable 36.93 GB/s wall 36.93 GB/s event
+h2d pageable 40.70 GB/s wall 40.71 GB/s event
+d2h pageable 37.86 GB/s wall 37.86 GB/s event
+h2d pageable 41.14 GB/s wall 41.15 GB/s event
+d2h pageable 36.35 GB/s wall 36.35 GB/s event
+d2h pageable 37.64 GB/s wall 37.64 GB/s event
+d2h pageable 37.65 GB/s wall 37.65 GB/s event
+d2h pageable 36.73 GB/s wall 36.73 GB/s event
+h2d native-pin 71.50 GB/s wall 71.52 GB/s event
+d2h native-pin 38.43 GB/s wall 38.43 GB/s event
+h2d native-pin 59.91 GB/s wall 60.10 GB/s event
+h2d native-pin 63.59 GB/s wall 63.60 GB/s event
+h2d native-pin 56.71 GB/s wall 56.77 GB/s event
+d2h native-pin 38.79 GB/s wall 38.79 GB/s event
+h2d native-pin 63.90 GB/s wall 63.95 GB/s event
+h2d native-pin 53.41 GB/s wall 53.42 GB/s event
+d2h native-pin 39.60 GB/s wall 39.60 GB/s event
+d2h native-pin 38.94 GB/s wall 38.94 GB/s event
+h2d native-pin 59.55 GB/s wall 59.75 GB/s event
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 38.43, "event_total_s": 27.9421640625, "wall_gbps": 38.43, "wall_total_s": 27.94261552799435}, "d2h_verify_ok": true, "h2d": {"event_gbps": 71.52, "event_total_s": 15.0136484375, "wall_gbps": 71.5, "wall_total_s": 15.016399148997152}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 36.15, "event_total_s": 5.94059765625, "wall_gbps": 36.15, "wall_total_s": 5.940773669004557}, "d2h_verify_ok": true, "h2d": {"event_gbps": 38.02, "event_total_s": 5.6487529296875, "wall_gbps": 38.01, "wall_total_s": 5.6490918830095325}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:4", "local_rank": 4, "nbytes": 268435456, "page_mode": "2m", "rank": 4, "rep": 2, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+d2h native-pin 39.80 GB/s wall 39.80 GB/s event
+h2d native-pin 59.50 GB/s wall 59.56 GB/s event
+d2h native-pin 39.20 GB/s wall 39.20 GB/s event
+d2h native-pin 40.12 GB/s wall 40.13 GB/s event
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 38.79, "event_total_s": 27.67946484375, "wall_gbps": 38.79, "wall_total_s": 27.679924041993218}, "d2h_verify_ok": true, "h2d": {"event_gbps": 60.1, "event_total_s": 17.865146484375, "wall_gbps": 59.91, "wall_total_s": 17.921241810006904}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 36.93, "event_total_s": 5.81534423828125, "wall_gbps": 36.93, "wall_total_s": 5.815510464992258}, "d2h_verify_ok": true, "h2d": {"event_gbps": 42.86, "event_total_s": 5.0099853515625, "wall_gbps": 42.86, "wall_total_s": 5.010326934003388}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:0", "local_rank": 0, "nbytes": 268435456, "page_mode": "2m", "rank": 0, "rep": 2, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+d2h native-pin 40.04 GB/s wall 40.04 GB/s event
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 38.94, "event_total_s": 27.5725234375, "wall_gbps": 38.94, "wall_total_s": 27.572999180003535}, "d2h_verify_ok": true, "h2d": {"event_gbps": 56.77, "event_total_s": 18.914796875, "wall_gbps": 56.71, "wall_total_s": 18.93244025700551}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 36.35, "event_total_s": 5.907443359375, "wall_gbps": 36.35, "wall_total_s": 5.907614429001114}, "d2h_verify_ok": true, "h2d": {"event_gbps": 37.34, "event_total_s": 5.75049560546875, "wall_gbps": 37.34, "wall_total_s": 5.750878298000316}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:5", "local_rank": 5, "nbytes": 268435456, "page_mode": "2m", "rank": 5, "rep": 2, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 39.6, "event_total_s": 27.113765625, "wall_gbps": 39.6, "wall_total_s": 27.114167479987373}, "d2h_verify_ok": true, "h2d": {"event_gbps": 63.6, "event_total_s": 16.882724609375, "wall_gbps": 63.59, "wall_total_s": 16.88418593700044}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 37.62, "event_total_s": 5.7082177734375, "wall_gbps": 37.62, "wall_total_s": 5.708352801011642}, "d2h_verify_ok": true, "h2d": {"event_gbps": 38.84, "event_total_s": 5.52883154296875, "wall_gbps": 38.84, "wall_total_s": 5.529140547994757}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:2", "local_rank": 2, "nbytes": 268435456, "page_mode": "2m", "rank": 2, "rep": 2, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 39.8, "event_total_s": 26.977369140625, "wall_gbps": 39.8, "wall_total_s": 26.97769080501166}, "d2h_verify_ok": true, "h2d": {"event_gbps": 63.95, "event_total_s": 16.78982421875, "wall_gbps": 63.9, "wall_total_s": 16.80270570900757}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 37.86, "event_total_s": 5.6721806640625, "wall_gbps": 37.86, "wall_total_s": 5.67233106099593}, "d2h_verify_ok": true, "h2d": {"event_gbps": 42.82, "event_total_s": 5.015408203125, "wall_gbps": 42.82, "wall_total_s": 5.015726872996311}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:6", "local_rank": 6, "nbytes": 268435456, "page_mode": "2m", "rank": 6, "rep": 2, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 39.2, "event_total_s": 27.3937578125, "wall_gbps": 39.2, "wall_total_s": 27.394228550998378}, "d2h_verify_ok": true, "h2d": {"event_gbps": 53.42, "event_total_s": 20.098958984375, "wall_gbps": 53.41, "wall_total_s": 20.1043562739942}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 36.73, "event_total_s": 5.84719091796875, "wall_gbps": 36.73, "wall_total_s": 5.847379693994299}, "d2h_verify_ok": true, "h2d": {"event_gbps": 41.15, "event_total_s": 5.21909326171875, "wall_gbps": 41.14, "wall_total_s": 5.219442272995366}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:1", "local_rank": 1, "nbytes": 268435456, "page_mode": "2m", "rank": 1, "rep": 2, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 40.13, "event_total_s": 26.759904296875, "wall_gbps": 40.12, "wall_total_s": 26.76030685599835}, "d2h_verify_ok": true, "h2d": {"event_gbps": 59.75, "event_total_s": 17.970234375, "wall_gbps": 59.55, "wall_total_s": 18.029502042001695}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 37.64, "event_total_s": 5.70487255859375, "wall_gbps": 37.64, "wall_total_s": 5.7050289180042455}, "d2h_verify_ok": true, "h2d": {"event_gbps": 38.26, "event_total_s": 5.61304541015625, "wall_gbps": 38.26, "wall_total_s": 5.613366395002231}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:3", "local_rank": 3, "nbytes": 268435456, "page_mode": "2m", "rank": 3, "rep": 2, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 40.04, "event_total_s": 26.815908203125, "wall_gbps": 40.04, "wall_total_s": 26.81625759000599}, "d2h_verify_ok": true, "h2d": {"event_gbps": 59.56, "event_total_s": 18.027107421875, "wall_gbps": 59.5, "wall_total_s": 18.046248443002696}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 37.65, "event_total_s": 5.704193359375, "wall_gbps": 37.65, "wall_total_s": 5.704342492012074}, "d2h_verify_ok": true, "h2d": {"event_gbps": 40.71, "event_total_s": 5.2754931640625, "wall_gbps": 40.7, "wall_total_s": 5.275821749994066}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:7", "local_rank": 7, "nbytes": 268435456, "page_mode": "2m", "rank": 7, "rep": 2, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+[2026-12-15 13:20:05,247] [INFO] [launch.py:285:main] Process 3065148 exits successfully.
+[2026-12-15 13:20:05,248] [INFO] [launch.py:285:main] Process 3065163 exits successfully.
+[2026-12-15 13:20:05,248] [INFO] [launch.py:285:main] Process 3065154 exits successfully.
+[2026-12-15 13:20:05,248] [INFO] [launch.py:285:main] Process 3065157 exits successfully.
+[2026-12-15 13:20:05,248] [INFO] [launch.py:285:main] Process 3065151 exits successfully.
+[2026-12-15 13:20:05,249] [INFO] [launch.py:285:main] Process 3065166 exits successfully.
+[2026-12-15 13:20:05,249] [INFO] [launch.py:285:main] Process 3065160 exits successfully.
+[2026-12-15 13:20:05,249] [INFO] [launch.py:285:main] Process 3065169 exits successfully.
+[copy] rep 3/3
+[2026-12-15 13:20:10,645] [WARNING] [runner.py:214:fetch_hostfile] Unable to find hostfile, will proceed with training with local resources only.
+Detected VISIBLE_DEVICES=8,9,10,11,12,13,14,15 but ignoring it because one or several of --include/--exclude/--num_gpus/--num_nodes cl args were used. If you want to use CUDA_VISIBLE_DEVICES don't pass any of these arguments to deepspeed.
+[2026-12-15 13:20:10,646] [INFO] [runner.py:618:main] cmd = /home/wxs/miniconda/envs/tzzcann/bin/python3.10 -u -m deepspeed.launcher.launch --world_info=eyJsb2NhbGhvc3QiOiBbOCwgOSwgMTAsIDExLCAxMiwgMTMsIDE0LCAxNV19 --master_addr=127.0.0.1 --master_port=29500 --no_local_rank --enable_each_rank_log=None --bind_cores_to_rank --log_level=info /home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py
+[2026-12-15 13:20:13,691] [INFO] [launch.py:152:main] WORLD INFO DICT: {'localhost': [8, 9, 10, 11, 12, 13, 14, 15]}
+[2026-12-15 13:20:13,691] [INFO] [launch.py:158:main] nnodes=1, num_local_procs=8, node_rank=0
+[2026-12-15 13:20:13,691] [INFO] [launch.py:169:main] global_rank_mapping=defaultdict(<class 'list'>, {'localhost': [0, 1, 2, 3, 4, 5, 6, 7]})
+[2026-12-15 13:20:13,691] [INFO] [launch.py:170:main] dist_world_size=8
+[2026-12-15 13:20:13,691] [INFO] [launch.py:174:main] Setting ASCEND_RT_VISIBLE_DEVICES=8,9,10,11,12,13,14,15
+[2026-12-15 13:20:13,711] [INFO] [launch.py:245:main] process 3076516 spawned with command: ['numactl', '-m', '0', '-C', '0-39', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:20:13,728] [INFO] [launch.py:245:main] process 3076519 spawned with command: ['numactl', '-m', '1', '-C', '40-79', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:20:13,745] [INFO] [launch.py:245:main] process 3076528 spawned with command: ['numactl', '-m', '2', '-C', '80-119', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:20:13,762] [INFO] [launch.py:245:main] process 3076566 spawned with command: ['numactl', '-m', '3', '-C', '120-159', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:20:13,778] [INFO] [launch.py:245:main] process 3076571 spawned with command: ['numactl', '-m', '4', '-C', '160-199', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:20:13,795] [INFO] [launch.py:245:main] process 3076577 spawned with command: ['numactl', '-m', '5', '-C', '200-239', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:20:13,811] [INFO] [launch.py:245:main] process 3076583 spawned with command: ['numactl', '-m', '6', '-C', '240-279', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[2026-12-15 13:20:13,828] [INFO] [launch.py:245:main] process 3076586 spawned with command: ['numactl', '-m', '7', '-C', '280-319', '/home/wxs/miniconda/envs/tzzcann/bin/python3.10', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/copy_wall_npu.py']
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank [Gloo] Rank 24 is connected to  is connected to 7[Gloo] Rank 7[Gloo] Rank  peer ranks. 6 peer ranks. 5Expected number of connected peer ranks is :  is connected to Expected number of connected peer ranks is :  is connected to 7777
+ peer ranks. 
+ peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 77
+
+[rank0]:[W1215 13:20:17.101312834 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+BUFFER random seed=0
+MODE 2m pageable kpage=4kB mmu=4kB anon_huge=1.0078
+MODE 2m native-pin kpage=4kB mmu=4kB anon_huge=0.0000
+h2d pageable 37.28 GB/s wall 37.30 GB/s event
+d2h pageable 36.01 GB/s wall 36.01 GB/s event
+h2d pageable 42.25 GB/s wall 42.26 GB/s event
+h2d pageable 38.14 GB/s wall 38.15 GB/s event
+h2d pageable 37.52 GB/s wall 37.53 GB/s event
+h2d pageable 37.84 GB/s wall 37.84 GB/s event
+h2d pageable 42.05 GB/s wall 42.06 GB/s event
+h2d pageable 40.43 GB/s wall 40.43 GB/s event
+d2h pageable 37.14 GB/s wall 37.14 GB/s event
+h2d pageable 40.96 GB/s wall 40.96 GB/s event
+d2h pageable 37.12 GB/s wall 37.13 GB/s event
+d2h pageable 37.43 GB/s wall 37.43 GB/s event
+d2h pageable 36.48 GB/s wall 36.48 GB/s event
+d2h pageable 37.99 GB/s wall 37.99 GB/s event
+d2h pageable 37.79 GB/s wall 37.79 GB/s event
+d2h pageable 36.86 GB/s wall 36.86 GB/s event
+h2d native-pin 63.26 GB/s wall 63.30 GB/s event
+h2d native-pin 60.47 GB/s wall 60.47 GB/s event
+d2h native-pin 38.42 GB/s wall 38.42 GB/s event
+d2h native-pin 38.79 GB/s wall 38.79 GB/s event
+h2d native-pin 58.13 GB/s wall 58.66 GB/s event
+h2d native-pin 60.76 GB/s wall 60.78 GB/s event
+h2d native-pin 63.28 GB/s wall 63.29 GB/s event
+h2d native-pin 56.42 GB/s wall 56.44 GB/s event
+h2d native-pin 58.96 GB/s wall 59.18 GB/s event
+h2d native-pin 53.58 GB/s wall 53.81 GB/s event
+d2h native-pin 40.13 GB/s wall 40.13 GB/s event
+d2h native-pin 39.60 GB/s wall 39.60 GB/s event
+d2h native-pin 39.80 GB/s wall 39.80 GB/s event
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 38.42, "event_total_s": 27.949380859375, "wall_gbps": 38.42, "wall_total_s": 27.949830860001384}, "d2h_verify_ok": true, "h2d": {"event_gbps": 63.3, "event_total_s": 16.962751953125, "wall_gbps": 63.26, "wall_total_s": 16.972588499993435}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 36.01, "event_total_s": 5.96295703125, "wall_gbps": 36.01, "wall_total_s": 5.963129782001488}, "d2h_verify_ok": true, "h2d": {"event_gbps": 37.3, "event_total_s": 5.757296875, "wall_gbps": 37.28, "wall_total_s": 5.7604496290005045}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:4", "local_rank": 4, "nbytes": 268435456, "page_mode": "2m", "rank": 4, "rep": 3, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+d2h native-pin 38.93 GB/s wall 38.94 GB/s event
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 38.79, "event_total_s": 27.681087890625, "wall_gbps": 38.79, "wall_total_s": 27.68154147399764}, "d2h_verify_ok": true, "h2d": {"event_gbps": 60.47, "event_total_s": 17.7554921875, "wall_gbps": 60.47, "wall_total_s": 17.757264984000358}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 37.14, "event_total_s": 5.78220263671875, "wall_gbps": 37.14, "wall_total_s": 5.782372907007812}, "d2h_verify_ok": true, "h2d": {"event_gbps": 42.26, "event_total_s": 5.08206494140625, "wall_gbps": 42.25, "wall_total_s": 5.0824034760007635}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:0", "local_rank": 0, "nbytes": 268435456, "page_mode": "2m", "rank": 0, "rep": 3, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+d2h native-pin 40.04 GB/s wall 40.04 GB/s event
+d2h native-pin 39.19 GB/s wall 39.19 GB/s event
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 40.13, "event_total_s": 26.759328125, "wall_gbps": 40.13, "wall_total_s": 26.759729530996992}, "d2h_verify_ok": true, "h2d": {"event_gbps": 58.66, "event_total_s": 18.30587890625, "wall_gbps": 58.13, "wall_total_s": 18.469825385007425}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 37.43, "event_total_s": 5.7373857421875, "wall_gbps": 37.43, "wall_total_s": 5.73755321399949}, "d2h_verify_ok": true, "h2d": {"event_gbps": 37.53, "event_total_s": 5.72278515625, "wall_gbps": 37.52, "wall_total_s": 5.723119260001113}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:3", "local_rank": 3, "nbytes": 268435456, "page_mode": "2m", "rank": 3, "rep": 3, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 39.6, "event_total_s": 27.11405859375, "wall_gbps": 39.6, "wall_total_s": 27.11445662099868}, "d2h_verify_ok": true, "h2d": {"event_gbps": 60.78, "event_total_s": 17.66578515625, "wall_gbps": 60.76, "wall_total_s": 17.672652442997787}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 37.13, "event_total_s": 5.784333984375, "wall_gbps": 37.12, "wall_total_s": 5.7844789319933625}, "d2h_verify_ok": true, "h2d": {"event_gbps": 38.15, "event_total_s": 5.62893505859375, "wall_gbps": 38.14, "wall_total_s": 5.630374211003073}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:2", "local_rank": 2, "nbytes": 268435456, "page_mode": "2m", "rank": 2, "rep": 3, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 39.8, "event_total_s": 26.978123046875, "wall_gbps": 39.8, "wall_total_s": 26.978434759002994}, "d2h_verify_ok": true, "h2d": {"event_gbps": 63.29, "event_total_s": 16.96604296875, "wall_gbps": 63.28, "wall_total_s": 16.96817685899441}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 37.99, "event_total_s": 5.6521953125, "wall_gbps": 37.99, "wall_total_s": 5.6523446289938875}, "d2h_verify_ok": true, "h2d": {"event_gbps": 42.06, "event_total_s": 5.10620556640625, "wall_gbps": 42.05, "wall_total_s": 5.10658412099292}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:6", "local_rank": 6, "nbytes": 268435456, "page_mode": "2m", "rank": 6, "rep": 3, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 38.94, "event_total_s": 27.5773515625, "wall_gbps": 38.93, "wall_total_s": 27.57781967500341}, "d2h_verify_ok": true, "h2d": {"event_gbps": 56.44, "event_total_s": 19.024658203125, "wall_gbps": 56.42, "wall_total_s": 19.032699386996683}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 36.48, "event_total_s": 5.8864345703125, "wall_gbps": 36.48, "wall_total_s": 5.8866096699930495}, "d2h_verify_ok": true, "h2d": {"event_gbps": 37.84, "event_total_s": 5.6754150390625, "wall_gbps": 37.84, "wall_total_s": 5.675760547994287}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:5", "local_rank": 5, "nbytes": 268435456, "page_mode": "2m", "rank": 5, "rep": 3, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 40.04, "event_total_s": 26.814341796875, "wall_gbps": 40.04, "wall_total_s": 26.814677797010518}, "d2h_verify_ok": true, "h2d": {"event_gbps": 59.18, "event_total_s": 18.14233203125, "wall_gbps": 58.96, "wall_total_s": 18.2116582919989}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 37.79, "event_total_s": 5.68318701171875, "wall_gbps": 37.79, "wall_total_s": 5.683344883000245}, "d2h_verify_ok": true, "h2d": {"event_gbps": 40.43, "event_total_s": 5.3114140625, "wall_gbps": 40.43, "wall_total_s": 5.311743162004859}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:7", "local_rank": 7, "nbytes": 268435456, "page_mode": "2m", "rank": 7, "rep": 3, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+COPYRESULT={"arms": {"native-pin": {"d2h": {"event_gbps": 39.19, "event_total_s": 27.3954609375, "wall_gbps": 39.19, "wall_total_s": 27.395918872993207}, "d2h_verify_ok": true, "h2d": {"event_gbps": 53.81, "event_total_s": 19.95365625, "wall_gbps": 53.58, "wall_total_s": 20.039735495010973}, "h2d_verify_ok": true, "init_ok": true, "iters": 4000, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 0.0}, "pageable": {"d2h": {"event_gbps": 36.86, "event_total_s": 5.82589453125, "wall_gbps": 36.86, "wall_total_s": 5.826080163009465}, "d2h_verify_ok": true, "h2d": {"event_gbps": 40.96, "event_total_s": 5.242541015625, "wall_gbps": 40.96, "wall_total_s": 5.243097796002985}, "h2d_verify_ok": true, "init_ok": true, "iters": 800, "kpage_kb": 4, "mmu_kb": 4, "thp_fraction": 1.0078}}, "buffer_mode": "random", "device": "npu:1", "local_rank": 1, "nbytes": 268435456, "page_mode": "2m", "rank": 1, "rep": 3, "seed": 0, "size_mib": 256, "visible": "8,9,10,11,12,13,14,15", "warmup": 20}
+[2026-12-15 13:21:23,907] [INFO] [launch.py:285:main] Process 3076519 exits successfully.
+[2026-12-15 13:21:23,908] [INFO] [launch.py:285:main] Process 3076586 exits successfully.
+[2026-12-15 13:21:23,908] [INFO] [launch.py:285:main] Process 3076566 exits successfully.
+[2026-12-15 13:21:23,908] [INFO] [launch.py:285:main] Process 3076528 exits successfully.
+[2026-12-15 13:21:23,908] [INFO] [launch.py:285:main] Process 3076571 exits successfully.
+[2026-12-15 13:21:23,909] [INFO] [launch.py:285:main] Process 3076583 exits successfully.
+[2026-12-15 13:21:23,909] [INFO] [launch.py:285:main] Process 3076577 exits successfully.
+[2026-12-15 13:21:23,909] [INFO] [launch.py:285:main] Process 3076516 exits successfully.

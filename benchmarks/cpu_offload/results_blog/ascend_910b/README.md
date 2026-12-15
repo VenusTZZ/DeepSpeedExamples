@@ -51,10 +51,15 @@ BUFFER_MODE=random SEED=0 MODE=4k SCOPE=all    npu_bench/h2d_d2h_npu.sh
 ```
 
 `copy_wall_npu.py` defaults to `BUFFER_MODE=random` (`h.normal_()`, CPU seed
-`SEED=0`). The published 4 KiB rows and the 2 MiB sensitivity checks use random
-buffers. `BUFFER_MODE=constant` (`h.fill_(1.0)`) remains available for
-diagnostics; the earlier 2026-12-11 constant-buffer controlled 2 MiB record is
-retained below with `buffer_mode: constant`.
+`SEED=0`), `ARMS=pageable,native-pin`, `ITERS_PAGEABLE=800`,
+`ITERS_PINNED=4000`, and `WARMUP=20`. It writes the allocated host buffers,
+verifies both H2D and D2H, records event and wall timing, and emits one
+`COPYRESULT=` JSON object per process. The wrapper runs three fresh processes
+by default (`REPEATS=3`). Rates use `nbytes * iters / seconds / 1e9` (GB/s).
+The published 4 KiB rows and the 2 MiB sensitivity checks use random buffers.
+`BUFFER_MODE=constant` (`h.fill_(1.0)`) remains available for diagnostics; the
+earlier 2026-12-11 constant-buffer controlled 2 MiB record is retained below
+with `buffer_mode: constant`.
 
 ### Saved-activation launcher check
 
@@ -105,17 +110,15 @@ checkpoint bench emits `numerics_valid` and `loss` (an example raw log is in
 - `oom_logs/`: raw `NPU out of memory` logs from the capacity-wall smoke tests
   (activation Qwen3-4B at dense 65536 and Qwen3.5-4B at dense 32768; these are
   capacity checks, not the published packed 76K/64K rows).
-- `copy/`: JSON and raw-log records for the 4 KiB and 2 MiB copy checks.
-  `single_4k_random_seed0_2026-12-15.json` with its raw logs and summary is the
-  current single-device 4 KiB row (random buffers, `SEED=0`, 3 reps);
-  `eight_die_4k_2026-12-11.json` records the eight-die 4 KiB row
-  (`buffer_mode: random`, `seed: null` because the archived 2026-12-11 runs
-  called `h.normal_()` without an explicit seed). The random-buffer 2 MiB
-  checks are `single_2m_random_seed0_2026-12-15.json` and
-  `eight_die_2m_random_seed0_2026-12-15.json` (3 reps each, raw logs in the
-  matching directories). `single_2m_h2d_2026-12-11.json` is the earlier
-  constant-buffer controlled 2 MiB record (`buffer_mode: constant`, 1 rep).
-  Earlier raw `copy_wall_npu.py` logs from 2026-11-27/28 are retained as stdout
-  examples; the unused constant-buffer eight-die 4K group was removed.
+- `copy/`: JSON and raw-log records for the controlled 4 KiB and 2 MiB copy
+  checks. `single_4k_random_seed0_2026-12-15.json`,
+  `eight_4k_random_seed0_2026-12-15.json`,
+  `single_2m_random_seed0_2026-12-15.json`, and
+  `eight_2m_random_seed0_2026-12-15.json` are the current records (random
+  buffers, `SEED=0`, 3 fresh-process reps, 800/4000 iterations, event+wall
+  timing, verified H2D/D2H, structured `COPYRESULT` values); their raw logs are
+  in `controlled_2026-12-15/`. `single_2m_h2d_2026-12-11.json` retains the
+  earlier constant-buffer controlled 2 MiB record (`buffer_mode: constant`,
+  1 rep).
 - `activation_numerics_example/`: one archived activation-checkpoint raw log
   showing the `loss` and `numerics_valid` fields for the same benchmark family.
