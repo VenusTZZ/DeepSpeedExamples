@@ -241,9 +241,6 @@ FAMILY=qwen3.5 MULTI=1 ARM=pin npu_bench/saved_activation_offload_npu.sh
 
 Notes:
 
-- Historical 910B4 note: the 29.5 GiB card OOMed the full-residency discovery pass at
-  seq 4096 (~27.1 GiB reserved); seq 2048 worked. Qwen3-8B ZeRO-2 static state (32.8 GB)
-  exceeded the card. The published Ascend 910B rows use Qwen3-4B 12K and Qwen3.5-4B 12K.
 
 ## Repro: widened-scope sweep, seq-extrapolated discovery, k/credits ablations
 

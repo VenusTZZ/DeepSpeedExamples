@@ -1,0 +1,230 @@
+
+>>> running mode=ds_async+lce+z2gpu model=/home/tangzizhao/workspace/blog-pin-memory/model/Qwen3-4B seqlen=65536 mbs=1 gas=1 nproc=8 nnodes=1 tiled_mlp=4 tiled_remat=0 seq_chain=0 packed=1 pack_lens=4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096 packed_budget=0 tiled_fwd=0 autoep=0
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/runpy.py:126: RuntimeWarning: 'torch.distributed.run' found in sys.modules after import of package 'torch.distributed', but prior to execution of 'torch.distributed.run'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+numa_wrap: line 4: nvidia-smi: command not found
+numa_wrap: line 4: nvidia-smi: command not found
+[numa] local_rank=0 gpu=0 bdf= node=0 cpunodebind=0 preferred=0
+numa_wrap: line 4: nvidia-smi: command not found
+[numa] local_rank=1 gpu=1 bdf= node=1 cpunodebind=1 preferred=1
+numa_wrap: line 4: nvidia-smi: command not found
+[numa] local_rank=2 gpu=2 bdf= node=2 cpunodebind=2 preferred=2
+numa_wrap: line 4: nvidia-smi: command not found
+[numa] local_rank=3 gpu=3 bdf= node=3 cpunodebind=3 preferred=3
+numa_wrap: line 4: nvidia-smi: command not found
+numa_wrap: line 4: nvidia-smi: command not found
+[numa] local_rank=4 gpu=4 bdf= node=4 cpunodebind=4 preferred=4
+numa_wrap: line 4: nvidia-smi: command not found
+[numa] local_rank=5 gpu=5 bdf= node=5 cpunodebind=5 preferred=5
+[numa] local_rank=6 gpu=6 bdf= node=6 cpunodebind=6 preferred=6
+[numa] local_rank=7 gpu=7 bdf= node=7 cpunodebind=7 preferred=7
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+[affinity] local_rank=0 cpus=0-39 mems=0-7 omp=1
+[affinity] local_rank=3 cpus=120-159 mems=0-7 omp=1
+[affinity] local_rank=2 cpus=80-119 mems=0-7 omp=1
+[affinity] local_rank=1 cpus=40-79 mems=0-7 omp=1
+[affinity] local_rank=6 cpus=240-279 mems=0-7 omp=1
+[affinity] local_rank=4 cpus=160-199 mems=0-7 omp=1
+[affinity] local_rank=5 cpus=200-239 mems=0-7 omp=1
+[affinity] local_rank=7 cpus=280-319 mems=0-7 omp=1
+[child] mode=ds_async seqlen=65536 mbs=1 gas=1 iters=10 world_size=8 device=npu:0 total=61.3GiB
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3-4B: layers=36 hidden=2560 intermediate=9728 vocab=151936 max_pos=65536 fused_ce=True sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=4 tiled_remat=0 tiled_fwd=False packed_seq=True pack_lens=[4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3
+[child] host config: rss=1.7GiB avail=1974.7GiB total=2010.4GiB
+[W1127 11:16:46.568035718 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3-4B: layers=36 hidden=2560 intermediate=9728 vocab=151936 max_pos=65536 fused_ce=True sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=4 tiled_remat=0 tiled_fwd=False packed_seq=True pack_lens=[4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3-4B: layers=36 hidden=2560 intermediate=9728 vocab=151936 max_pos=65536 fused_ce=True sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=4 tiled_remat=0 tiled_fwd=False packed_seq=True pack_lens=[4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3
+[child] host config: rss=1.7GiB avail=1974.6GiB total=2010.4GiB
+[child] host config: rss=1.7GiB avail=1974.6GiB total=2010.4GiB
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3-4B: layers=36 hidden=2560 intermediate=9728 vocab=151936 max_pos=65536 fused_ce=True sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=4 tiled_remat=0 tiled_fwd=False packed_seq=True pack_lens=[4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3
+[child] host config: rss=1.7GiB avail=1974.6GiB total=2010.4GiB
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3-4B: layers=36 hidden=2560 intermediate=9728 vocab=151936 max_pos=65536 fused_ce=True sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=4 tiled_remat=0 tiled_fwd=False packed_seq=True pack_lens=[4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3
+[child] host config: rss=1.7GiB avail=1974.5GiB total=2010.4GiB
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3-4B: layers=36 hidden=2560 intermediate=9728 vocab=151936 max_pos=65536 fused_ce=True sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=4 tiled_remat=0 tiled_fwd=False packed_seq=True pack_lens=[4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3
+[child] host config: rss=1.7GiB avail=1974.4GiB total=2010.4GiB
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3-4B: layers=36 hidden=2560 intermediate=9728 vocab=151936 max_pos=65536 fused_ce=True sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=4 tiled_remat=0 tiled_fwd=False packed_seq=True pack_lens=[4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3
+[child] host config: rss=1.7GiB avail=1974.3GiB total=2010.4GiB
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3-4B: layers=36 hidden=2560 intermediate=9728 vocab=151936 max_pos=65536 fused_ce=True sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=4 tiled_remat=0 tiled_fwd=False packed_seq=True pack_lens=[4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3
+[child] host config: rss=1.7GiB avail=1974.2GiB total=2010.4GiB
+[child] host from_config: rss=1.8GiB avail=1974.2GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1974.2GiB total=2010.4GiB
+[child] host from_config: rss=1.8GiB avail=1974.1GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1974.1GiB total=2010.4GiB
+[child] host from_config: rss=1.8GiB avail=1974.1GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1974.1GiB total=2010.4GiB
+[child] host from_config: rss=1.8GiB avail=1974.1GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1974.1GiB total=2010.4GiB
+[child] host from_config: rss=1.8GiB avail=1974.1GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1974.1GiB total=2010.4GiB
+[child] host from_config: rss=1.8GiB avail=1974.1GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1974.1GiB total=2010.4GiB
+[child] host from_config: rss=1.8GiB avail=1974.1GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1974.1GiB total=2010.4GiB
+[child] host from_config: rss=1.8GiB avail=1974.1GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1974.1GiB total=2010.4GiB
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+torch.compile requires Python >= 3.11, using identity decorator instead
+torch.compile requires Python >= 3.11, using identity decorator instead
+torch.compile requires Python >= 3.11, using identity decorator instead
+torch.compile requires Python >= 3.11, using identity decorator instead
+torch.compile requires Python >= 3.11, using identity decorator instead
+[child] zero3_gathered_param unavailable; Liger CE not wrapped (ZeRO-3 would be wrong)
+[child] host fused_ce: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+[child] zero3_gathered_param unavailable; Liger CE not wrapped (ZeRO-3 would be wrong)
+torch.compile requires Python >= 3.11, using identity decorator instead
+[child] host fused_ce: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+[child] tiled_mlp shards=4 classes=['Qwen3MLP'] modules=36
+[child] host tiled_mlp: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+torch.compile requires Python >= 3.11, using identity decorator instead
+torch.compile requires Python >= 3.11, using identity decorator instead
+[child] zero3_gathered_param unavailable; Liger CE not wrapped (ZeRO-3 would be wrong)
+[child] host fused_ce: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+[child] zero3_gathered_param unavailable; Liger CE not wrapped (ZeRO-3 would be wrong)
+[child] host fused_ce: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+[child] zero3_gathered_param unavailable; Liger CE not wrapped (ZeRO-3 would be wrong)
+[child] host fused_ce: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+[child] tiled_mlp shards=4 classes=['Qwen3MLP'] modules=36
+[child] host tiled_mlp: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+[child] zero3_gathered_param unavailable; Liger CE not wrapped (ZeRO-3 would be wrong)
+[child] host fused_ce: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+[child] tiled_mlp shards=4 classes=['Qwen3MLP'] modules=36
+[child] host tiled_mlp: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+[child] tiled_mlp shards=4 classes=['Qwen3MLP'] modules=36
+[child] host tiled_mlp: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+[child] tiled_mlp shards=4 classes=['Qwen3MLP'] modules=36
+[child] host tiled_mlp: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+[child] zero3_gathered_param unavailable; Liger CE not wrapped (ZeRO-3 would be wrong)
+[child] host fused_ce: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+[child] zero3_gathered_param unavailable; Liger CE not wrapped (ZeRO-3 would be wrong)
+[child] host fused_ce: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+[child] tiled_mlp shards=4 classes=['Qwen3MLP'] modules=36
+[child] host tiled_mlp: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+[child] tiled_mlp shards=4 classes=['Qwen3MLP'] modules=36
+[child] host tiled_mlp: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+[child] tiled_mlp shards=4 classes=['Qwen3MLP'] modules=36
+[child] host tiled_mlp: rss=1.8GiB avail=1973.5GiB total=2010.4GiB
+[W1127 11:16:52.134791426 ProcessGroupHCCL.cpp:1372] Warning: The watchdog timeout 600000ms(which is set by init_process_group) is less than or equal to HCCL execution timeout 1836000ms! The plog may not be recorded. (function ProcessGroupHCCL)
+[rank0]:[W1127 11:16:53.255884467 TensorType.cpp:65] Warning: Warning: The torch.npu.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='npu') to create tensors. (function operator())
+[child] host initialize: rss=1.9GiB avail=1972.9GiB total=2010.4GiB
+[child] host initialize: rss=1.9GiB avail=1972.9GiB total=2010.4GiB
+[child] host step_start: rss=1.9GiB avail=1972.9GiB total=2010.4GiB offloaded=0 bytes=0.00GiB
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[child] host step_start: rss=1.9GiB avail=1972.9GiB total=2010.4GiB offloaded=0 bytes=0.00GiB
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[child] host initialize: rss=1.9GiB avail=1972.9GiB total=2010.4GiB
+[child] host initialize: rss=1.9GiB avail=1972.9GiB total=2010.4GiB
+[child] host initialize: rss=1.9GiB avail=1972.9GiB total=2010.4GiB
+[child] host step_start: rss=1.9GiB avail=1972.8GiB total=2010.4GiB offloaded=0 bytes=0.00GiB
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[child] host initialize: rss=1.9GiB avail=1972.8GiB total=2010.4GiB
+[child] host initialize: rss=1.9GiB avail=1972.8GiB total=2010.4GiB
+[child] host initialize: rss=1.9GiB avail=1972.8GiB total=2010.4GiB
+[child] host step_start: rss=1.9GiB avail=1972.8GiB total=2010.4GiB offloaded=0 bytes=0.00GiB
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[child] host step_start: rss=1.9GiB avail=1972.8GiB total=2010.4GiB offloaded=0 bytes=0.00GiB
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[child] host step_start: rss=1.9GiB avail=1972.8GiB total=2010.4GiB offloaded=0 bytes=0.00GiB
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[child] host step_start: rss=1.9GiB avail=1972.7GiB total=2010.4GiB offloaded=0 bytes=0.00GiB
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[child] host step_start: rss=1.9GiB avail=1972.7GiB total=2010.4GiB offloaded=0 bytes=0.00GiB
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[child] host after_fwd: rss=2.4GiB avail=1828.1GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_fwd: rss=2.4GiB avail=1828.0GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[rank0]:[W1127 11:17:01.434948482 VariableFallbackKernel.cpp:68] Warning: npu::npu_format_cast: an autograd kernel was not registered to the Autograd key(s) but we are trying to backprop through it. This may lead to silently incorrect behavior. This behavior is deprecated and will be removed in a future version of PyTorch. If your operator is differentiable, please ensure you have registered an autograd kernel to the correct Autograd key (e.g. DispatchKey::Autograd, DispatchKey::CompositeImplicitAutograd). If your operator is not differentiable, or to squash this warning and use the previous behavior, please register torch::CppFunction::makeFallthrough() to DispatchKey::Autograd. (function operator())
+[child] host after_fwd: rss=2.4GiB avail=1828.0GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_fwd: rss=2.4GiB avail=1828.0GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_fwd: rss=2.4GiB avail=1828.0GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_fwd: rss=2.4GiB avail=1827.9GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_fwd: rss=2.4GiB avail=1827.9GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_fwd: rss=2.4GiB avail=1827.9GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_bwd: rss=2.6GiB avail=1826.6GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_bwd: rss=2.6GiB avail=1826.6GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_bwd: rss=2.6GiB avail=1826.6GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_bwd: rss=2.6GiB avail=1826.6GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_bwd: rss=2.6GiB avail=1826.6GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_bwd: rss=2.6GiB avail=1826.6GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_bwd: rss=2.6GiB avail=1826.6GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_bwd: rss=2.6GiB avail=1826.6GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[rank0]:[W1127 11:17:15.031370497 ToKernelNpu.cpp:40] Warning: Device do not support double dtype now, dtype cast replace with float. (function operator())
+[child] host after_opt: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host first_warmup_step: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_opt: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_opt: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_opt: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host first_warmup_step: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_opt: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host first_warmup_step: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_opt: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host first_warmup_step: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host first_warmup_step: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_opt: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host after_opt: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host first_warmup_step: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host first_warmup_step: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[child] host first_warmup_step: rss=2.6GiB avail=1826.3GiB total=2010.4GiB offloaded=35 bytes=10.94GiB
+[alloc] after_warmup retries=0 ooms=0 alloc_peak_gb=29.84 reserved_peak_gb=40.19 frag_gb=10.34
+[alloc] after_timed retries=0 ooms=0 alloc_peak_gb=33.59 reserved_peak_gb=58.74 frag_gb=25.15
+
+=====================================================================================================================================
+/home/tangzizhao/workspace/blog-pin-memory/model/Qwen3-4B activation-offload benchmark
+=====================================================================================================================================
+    seq  mode                mbs  gas  nproc  lce      z2   ms/global     tok/s  tok/s/gpu   CPU RSS dGB  CUDA peak dGB   CUDA max GB
+-------------------------------------------------------------------------------------------------------------------------------------
+  65536  ds_async              1    1      8   on   z2gpu     17317.3   30275.4     3784.4          0.00          20.47         33.59
+=====================================================================================================================================
+
+RAW: [{"mode": "ds_async", "seqlen": 65536, "mbs": 1, "gas": 1, "model_name": "/home/tangzizhao/workspace/blog-pin-memory/model/Qwen3-4B", "fused_ce": true, "sum_loss": false, "zero2": true, "zero3": false, "zero_stage": 2, "zero2_offload": false, "nproc": 8, "opt_pin_memory": true, "act_pin_memory": true, "tiled_mlp_shards": 4, "tiled_rematerialize_shards": 0, "tiled_fwd": false, "packed_seq": true, "pack_lens": [4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096, 4096], "packed_tiled_remat_shards": 0, "packed_tiled_remat_budget": 0, "seq_chain_budget": 0, "gc_reentrant": false, "autoep_size": 0, "autoep_preset": "auto", "cpu_optimizer": "GPU_AdamW", "device": "npu:0", "total_gb": 61.3, "numerics_valid": true, "ok": true, "ms_step": 17317.286275699735, "ms_global": 17317.286275699735, "tok_s_gpu": 3784.4266680491714, "tok_s": 30275.41334439337, "cuda_peak_delta_gb": 20.473718643188477, "cuda_max_allocated_gb": 33.59084892272949, "cpu_rss_delta_gb": 0.00392913818359375, "loss": 6.823805332183838, "offloaded_tensors": 385, "prefetched_tensors": 0, "num_alloc_retries": 0, "num_ooms": 0, "reserved_peak_gb": 58.736328125, "frag_gb": 25.145479202270508}]

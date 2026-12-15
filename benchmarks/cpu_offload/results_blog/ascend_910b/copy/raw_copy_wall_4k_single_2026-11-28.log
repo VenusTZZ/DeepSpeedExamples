@@ -1,0 +1,10 @@
+[W1128 15:36:12.827261901 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+MODE 4k pageable kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 4k native-reg kpage=4kB mmu=4kB anon_huge=0.0000
+MODE 4k torch-pin kpage=4kB mmu=4kB anon_huge=0.0000
+h2d pageable 10.06 GB/s wall
+h2d native-reg 11.38 GB/s wall
+h2d torch-pin 57.12 GB/s wall
+d2h pageable 9.98 GB/s wall
+d2h native-reg 16.63 GB/s wall
+d2h torch-pin 41.40 GB/s wall

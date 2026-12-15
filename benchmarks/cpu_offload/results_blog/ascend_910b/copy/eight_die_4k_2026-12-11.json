@@ -1,0 +1,55 @@
+{
+  "source": "copy_wall_npu.py 8-die runs, 2026-12-11, Phy-IDs 8-15, 256 MiB, 3 reps; values are per-rep medians across the eight ranks (from the archived run logs)",
+  "random_buffer_4k": {
+    "h2d_pageable": [
+      17.0,
+      16.27,
+      16.73
+    ],
+    "h2d_pageable_median": 16.73,
+    "d2h_pageable": [
+      16.3,
+      14.72,
+      14.38
+    ],
+    "d2h_pageable_median": 14.72,
+    "h2d_native_pin": [
+      105.02,
+      102.24,
+      103.32
+    ],
+    "h2d_native_pin_median": 103.32,
+    "d2h_native_pin": [
+      38.34,
+      37.8,
+      38.45
+    ],
+    "d2h_native_pin_median": 38.34
+  },
+  "constant_buffer_4k": {
+    "h2d_pageable": [
+      8.59,
+      9.2,
+      8.84
+    ],
+    "h2d_pageable_median": 8.84,
+    "d2h_pageable": [
+      8.98,
+      9.09,
+      8.63
+    ],
+    "d2h_pageable_median": 8.98,
+    "h2d_native_pin": [
+      105.21,
+      105.28,
+      105.25
+    ],
+    "h2d_native_pin_median": 105.25,
+    "d2h_native_pin": [
+      38.83,
+      37.66,
+      39.35
+    ],
+    "d2h_native_pin_median": 38.83
+  }
+}

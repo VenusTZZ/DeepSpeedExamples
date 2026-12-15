@@ -1,0 +1,44 @@
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+[2026-12-14 21:00:31,058] [WARNING] [runner.py:214:fetch_hostfile] Unable to find hostfile, will proceed with training with local resources only.
+Detected VISIBLE_DEVICES=8,9,10,11,12,13,14,15 but ignoring it because one or several of --include/--exclude/--num_gpus/--num_nodes cl args were used. If you want to use CUDA_VISIBLE_DEVICES don't pass any of these arguments to deepspeed.
+[2026-12-14 21:00:31,059] [INFO] [runner.py:618:main] cmd = /home/wxs/miniconda/envs/tzzcann/bin/python3 -u -m deepspeed.launcher.launch --world_info=eyJsb2NhbGhvc3QiOiBbOCwgOSwgMTAsIDExLCAxMiwgMTMsIDE0LCAxNV19 --master_addr=127.0.0.1 --master_port=62526 --no_local_rank --enable_each_rank_log=None --bind_cores_to_rank --log_level=info /home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/omp1_launcher_wrap.py /tmp/p5_probe/thread_probe.py
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+[2026-12-14 21:00:37,494] [INFO] [launch.py:152:main] WORLD INFO DICT: {'localhost': [8, 9, 10, 11, 12, 13, 14, 15]}
+[2026-12-14 21:00:37,494] [INFO] [launch.py:158:main] nnodes=1, num_local_procs=8, node_rank=0
+[2026-12-14 21:00:37,494] [INFO] [launch.py:169:main] global_rank_mapping=defaultdict(<class 'list'>, {'localhost': [0, 1, 2, 3, 4, 5, 6, 7]})
+[2026-12-14 21:00:37,494] [INFO] [launch.py:170:main] dist_world_size=8
+[2026-12-14 21:00:37,494] [INFO] [launch.py:174:main] Setting ASCEND_RT_VISIBLE_DEVICES=8,9,10,11,12,13,14,15
+[2026-12-14 21:00:37,514] [INFO] [launch.py:245:main] process 3376668 spawned with command: ['numactl', '-m', '0', '-C', '0-39', '/home/wxs/miniconda/envs/tzzcann/bin/python3', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/omp1_launcher_wrap.py', '/tmp/p5_probe/thread_probe.py']
+[2026-12-14 21:00:37,530] [INFO] [launch.py:245:main] process 3376671 spawned with command: ['numactl', '-m', '1', '-C', '40-79', '/home/wxs/miniconda/envs/tzzcann/bin/python3', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/omp1_launcher_wrap.py', '/tmp/p5_probe/thread_probe.py']
+[2026-12-14 21:00:37,547] [INFO] [launch.py:245:main] process 3376674 spawned with command: ['numactl', '-m', '2', '-C', '80-119', '/home/wxs/miniconda/envs/tzzcann/bin/python3', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/omp1_launcher_wrap.py', '/tmp/p5_probe/thread_probe.py']
+[2026-12-14 21:00:37,563] [INFO] [launch.py:245:main] process 3376677 spawned with command: ['numactl', '-m', '3', '-C', '120-159', '/home/wxs/miniconda/envs/tzzcann/bin/python3', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/omp1_launcher_wrap.py', '/tmp/p5_probe/thread_probe.py']
+[2026-12-14 21:00:37,579] [INFO] [launch.py:245:main] process 3376680 spawned with command: ['numactl', '-m', '4', '-C', '160-199', '/home/wxs/miniconda/envs/tzzcann/bin/python3', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/omp1_launcher_wrap.py', '/tmp/p5_probe/thread_probe.py']
+[2026-12-14 21:00:37,596] [INFO] [launch.py:245:main] process 3376683 spawned with command: ['numactl', '-m', '5', '-C', '200-239', '/home/wxs/miniconda/envs/tzzcann/bin/python3', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/omp1_launcher_wrap.py', '/tmp/p5_probe/thread_probe.py']
+[2026-12-14 21:00:37,612] [INFO] [launch.py:245:main] process 3376686 spawned with command: ['numactl', '-m', '6', '-C', '240-279', '/home/wxs/miniconda/envs/tzzcann/bin/python3', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/omp1_launcher_wrap.py', '/tmp/p5_probe/thread_probe.py']
+[2026-12-14 21:00:37,628] [INFO] [launch.py:245:main] process 3376689 spawned with command: ['numactl', '-m', '7', '-C', '280-319', '/home/wxs/miniconda/envs/tzzcann/bin/python3', '-u', '/home/tangzizhao/workspace/DeepspeedExample/benchmarks/cpu_offload/npu_bench/omp1_launcher_wrap.py', '/tmp/p5_probe/thread_probe.py']
+[p5-probe] local_rank=0 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=0-39 mems=0-7
+[p5-probe] local_rank=2 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=80-119 mems=0-7
+[p5-probe] local_rank=3 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=120-159 mems=0-7
+[p5-probe] local_rank=4 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=160-199 mems=0-7
+[p5-probe] local_rank=1 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=40-79 mems=0-7
+[p5-probe] local_rank=5 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=200-239 mems=0-7
+[p5-probe] local_rank=6 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=240-279 mems=0-7
+[p5-probe] local_rank=7 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=280-319 mems=0-7
+[2026-12-14 21:00:41,632] [INFO] [launch.py:285:main] Process 3376689 exits successfully.
+[2026-12-14 21:00:41,632] [INFO] [launch.py:285:main] Process 3376680 exits successfully.
+[2026-12-14 21:00:41,632] [INFO] [launch.py:285:main] Process 3376686 exits successfully.
+[2026-12-14 21:00:41,632] [INFO] [launch.py:285:main] Process 3376668 exits successfully.
+[2026-12-14 21:00:41,632] [INFO] [launch.py:285:main] Process 3376671 exits successfully.
+[2026-12-14 21:00:41,632] [INFO] [launch.py:285:main] Process 3376677 exits successfully.
+[2026-12-14 21:00:41,633] [INFO] [launch.py:285:main] Process 3376683 exits successfully.
+[2026-12-14 21:00:41,633] [INFO] [launch.py:285:main] Process 3376674 exits successfully.

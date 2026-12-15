@@ -7,7 +7,7 @@ BENCH_DIR="$(cd "$NPU_DIR/.." && pwd)"
 # Resolve the toolchain from the active environment instead of a fixed conda
 # path. Override ASCEND_PY / ASCEND_DS / ASCEND_PREFIX for a different setup.
 MODEL_DIR="${MODEL_DIR:-$(cd "$BENCH_DIR/../.." && pwd)/model}"
-RESULTS_DIR="${RESULTS_DIR:-$BENCH_DIR/results_blog/ascend_910b3/multi_final_2026-11-25}"
+RESULTS_DIR="${RESULTS_DIR:-$BENCH_DIR/results_blog/ascend_910b}"
 SINGLE_CHIP="${SINGLE_CHIP:-15}"
 SINGLE_CORES="${SINGLE_CORES:-0-39}"
 MULTI_VISIBLE="${MULTI_VISIBLE:-8,9,10,11,12,13,14,15}"

@@ -1,0 +1,8 @@
+[p5-probe] local_rank=0 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=0-39 mems=0-7
+[p5-probe] local_rank=1 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=40-79 mems=0-7
+[p5-probe] local_rank=2 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=80-119 mems=0-7
+[p5-probe] local_rank=3 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=120-159 mems=0-7
+[p5-probe] local_rank=4 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=160-199 mems=0-7
+[p5-probe] local_rank=5 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=200-239 mems=0-7
+[p5-probe] local_rank=6 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=240-279 mems=0-7
+[p5-probe] local_rank=7 OMP_NUM_THREADS=1 torch_num_threads=1 torch_interop=320 cpus=280-319 mems=0-7

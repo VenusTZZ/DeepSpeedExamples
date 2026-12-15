@@ -1,0 +1,155 @@
+
+>>> running mode=hf_offload+z2gpu model=/home/tangzizhao/workspace/blog-pin-memory/model/Qwen3.5-4B seqlen=32768 mbs=1 gas=1 nproc=8 nnodes=1 tiled_mlp=0 tiled_remat=0 seq_chain=0 packed=0 pack_lens=- packed_budget=0 tiled_fwd=0 autoep=0
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/runpy.py:126: RuntimeWarning: 'torch.distributed.run' found in sys.modules after import of package 'torch.distributed', but prior to execution of 'torch.distributed.run'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:17: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  def atan2(y, x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:39: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  def isfinited(x):
+/home/wxs/miniconda/envs/tzzcann/lib/python3.10/site-packages/triton/language/extra/cann/extension/math_ops.py:53: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  def finitef(x):
+[affinity] local_rank=6 cpus=0-319 mems=0-7 omp=1
+[affinity] local_rank=0 cpus=0-319 mems=0-7 omp=1[affinity] local_rank=3 cpus=0-319 mems=0-7 omp=1[affinity] local_rank=7 cpus=0-319 mems=0-7 omp=1
+
+
+[affinity] local_rank=2 cpus=0-319 mems=0-7 omp=1
+[affinity] local_rank=4 cpus=0-319 mems=0-7 omp=1
+[affinity] local_rank=5 cpus=0-319 mems=0-7 omp=1
+[affinity] local_rank=1 cpus=0-319 mems=0-7 omp=1
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3.5-4B: layers=32 hidden=2560 intermediate=9216 vocab=248320 max_pos=262144 fused_ce=False sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=0 tiled_remat=0 tiled_fwd=False packed_seq=False pack_lens=[] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3_5_text
+[child] host config: rss=1.7GiB avail=1752.8GiB total=2010.4GiB
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+[child] mode=hf_offload seqlen=32768 mbs=1 gas=1 iters=1 world_size=8 device=npu:0 total=61.3GiB
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3.5-4B: layers=32 hidden=2560 intermediate=9216 vocab=248320 max_pos=262144 fused_ce=False sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=0 tiled_remat=0 tiled_fwd=False packed_seq=False pack_lens=[] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3_5_text
+[child] host config: rss=1.7GiB avail=1752.8GiB total=2010.4GiB
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3.5-4B: layers=32 hidden=2560 intermediate=9216 vocab=248320 max_pos=262144 fused_ce=False sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=0 tiled_remat=0 tiled_fwd=False packed_seq=False pack_lens=[] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3_5_text
+[child] host config: rss=1.7GiB avail=1752.8GiB total=2010.4GiB
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3.5-4B: layers=32 hidden=2560 intermediate=9216 vocab=248320 max_pos=262144 fused_ce=False sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=0 tiled_remat=0 tiled_fwd=False packed_seq=False pack_lens=[] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3_5_text
+[child] host config: rss=1.7GiB avail=1752.8GiB total=2010.4GiB
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3.5-4B: layers=32 hidden=2560 intermediate=9216 vocab=248320 max_pos=262144 fused_ce=False sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=0 tiled_remat=0 tiled_fwd=False packed_seq=False pack_lens=[] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3_5_text
+[child] host config: rss=1.7GiB avail=1752.8GiB total=2010.4GiB
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3.5-4B: layers=32 hidden=2560 intermediate=9216 vocab=248320 max_pos=262144 fused_ce=False sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=0 tiled_remat=0 tiled_fwd=False packed_seq=False pack_lens=[] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3_5_text
+[child] host config: rss=1.7GiB avail=1752.6GiB total=2010.4GiB
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3.5-4B: layers=32 hidden=2560 intermediate=9216 vocab=248320 max_pos=262144 fused_ce=False sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=0 tiled_remat=0 tiled_fwd=False packed_seq=False pack_lens=[] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3_5_text
+[child] host config: rss=1.7GiB avail=1752.6GiB total=2010.4GiB
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+[child] /home/tangzizhao/workspace/blog-pin-memory/model/Qwen3.5-4B: layers=32 hidden=2560 intermediate=9216 vocab=248320 max_pos=262144 fused_ce=False sum_loss=False zero_stage=2 offload_opt=False mbs=1 gas=1 nproc=8 opt_pin=True act_pin=True tiled_mlp=0 tiled_remat=0 tiled_fwd=False packed_seq=False pack_lens=[] packed_tiled_remat=0/0 seq_chain_budget=0 autoep=0/auto cpu_opt=AdamW model_type=qwen3_5_text
+[child] host config: rss=1.7GiB avail=1752.6GiB total=2010.4GiB
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+torch.compile requires Python >= 3.11, using identity decorator instead
+torch.compile requires Python >= 3.11, using identity decorator instead
+torch.compile requires Python >= 3.11, using identity decorator instead
+torch.compile requires Python >= 3.11, using identity decorator instead
+torch.compile requires Python >= 3.11, using identity decorator instead
+[W1125 17:54:41.822664934 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+torch.compile requires Python >= 3.11, using identity decorator instead
+torch.compile requires Python >= 3.11, using identity decorator instead
+torch.compile requires Python >= 3.11, using identity decorator instead
+[child] host from_config: rss=1.8GiB avail=1751.9GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1751.9GiB total=2010.4GiB
+[child] host fused_ce: rss=1.8GiB avail=1751.9GiB total=2010.4GiB
+[child] host from_config: rss=1.8GiB avail=1751.9GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1751.9GiB total=2010.4GiB
+[child] host fused_ce: rss=1.8GiB avail=1751.9GiB total=2010.4GiB
+[child] host from_config: rss=1.8GiB avail=1751.9GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1751.9GiB total=2010.4GiB
+[child] host fused_ce: rss=1.8GiB avail=1751.9GiB total=2010.4GiB
+[child] host from_config: rss=1.8GiB avail=1751.9GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1751.9GiB total=2010.4GiB
+[child] host fused_ce: rss=1.8GiB avail=1751.9GiB total=2010.4GiB
+[child] host from_config: rss=1.8GiB avail=1751.8GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1751.8GiB total=2010.4GiB
+[child] host fused_ce: rss=1.8GiB avail=1751.8GiB total=2010.4GiB
+[child] host from_config: rss=1.8GiB avail=1751.8GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1751.8GiB total=2010.4GiB
+[child] host fused_ce: rss=1.8GiB avail=1751.8GiB total=2010.4GiB
+[child] host from_config: rss=1.8GiB avail=1751.8GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1751.8GiB total=2010.4GiB
+[child] host fused_ce: rss=1.8GiB avail=1751.8GiB total=2010.4GiB
+[child] host from_config: rss=1.8GiB avail=1751.8GiB total=2010.4GiB
+[child] host to_device: rss=1.8GiB avail=1751.8GiB total=2010.4GiB
+[child] host fused_ce: rss=1.8GiB avail=1751.8GiB total=2010.4GiB
+[W1125 17:54:43.203835590 ProcessGroupHCCL.cpp:1372] Warning: The watchdog timeout 600000ms(which is set by init_process_group) is less than or equal to HCCL execution timeout 1836000ms! The plog may not be recorded. (function ProcessGroupHCCL)
+[rank0]:[W1125 17:54:44.326717477 TensorType.cpp:65] Warning: Warning: The torch.npu.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='npu') to create tensors. (function operator())
+[child] host initialize: rss=1.9GiB avail=1751.2GiB total=2010.4GiB
+[child] host initialize: rss=1.9GiB avail=1751.2GiB total=2010.4GiB
+[child] host initialize: rss=1.9GiB avail=1751.2GiB total=2010.4GiB
+[child] host initialize: rss=1.9GiB avail=1751.2GiB total=2010.4GiB
+[child] host initialize: rss=1.9GiB avail=1751.2GiB total=2010.4GiB
+[child] host initialize: rss=1.9GiB avail=1751.2GiB total=2010.4GiB
+[child] host initialize: rss=1.9GiB avail=1751.2GiB total=2010.4GiB
+[child] host initialize: rss=1.9GiB avail=1751.2GiB total=2010.4GiB
+[alloc] after_warmup retries=0 ooms=0 alloc_peak_gb=15.75 reserved_peak_gb=17.84 frag_gb=2.09
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+E1125 17:55:55.604480 1864990 torch_npu/csrc/core/npu/NPUCachingAllocator.cpp:1380] [rank:6] NPU out of memory. Tried to allocate 30.31 GiB (NPU 6; 61.27 GiB total capacity; 56.37 GiB already allocated; 56.37 GiB current active; 1.39 GiB free; 58.65 GiB reserved in total by PyTorch).If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+E1125 17:55:55.711298 1864986 torch_npu/csrc/core/npu/NPUCachingAllocator.cpp:1380] [rank:2] NPU out of memory. Tried to allocate 30.31 GiB (NPU 2; 61.27 GiB total capacity; 56.37 GiB already allocated; 56.37 GiB current active; 1.39 GiB free; 58.65 GiB reserved in total by PyTorch).If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+E1125 17:55:56.343836 1864985 torch_npu/csrc/core/npu/NPUCachingAllocator.cpp:1380] [rank:1] NPU out of memory. Tried to allocate 30.31 GiB (NPU 1; 61.28 GiB total capacity; 56.37 GiB already allocated; 56.37 GiB current active; 1.66 GiB free; 58.65 GiB reserved in total by PyTorch).If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+E1125 17:55:56.843147 1864987 torch_npu/csrc/core/npu/NPUCachingAllocator.cpp:1380] [rank:3] NPU out of memory. Tried to allocate 30.31 GiB (NPU 3; 61.28 GiB total capacity; 56.37 GiB already allocated; 56.37 GiB current active; 1.66 GiB free; 58.65 GiB reserved in total by PyTorch).If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+E1125 17:55:57.175605 1864991 torch_npu/csrc/core/npu/NPUCachingAllocator.cpp:1380] [rank:7] NPU out of memory. Tried to allocate 30.31 GiB (NPU 7; 61.28 GiB total capacity; 56.37 GiB already allocated; 56.37 GiB current active; 1.66 GiB free; 58.65 GiB reserved in total by PyTorch).If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+E1125 17:55:58.673497 1864988 torch_npu/csrc/core/npu/NPUCachingAllocator.cpp:1380] [rank:4] NPU out of memory. Tried to allocate 30.31 GiB (NPU 4; 61.27 GiB total capacity; 56.37 GiB already allocated; 56.37 GiB current active; 1.39 GiB free; 58.65 GiB reserved in total by PyTorch).If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+E1125 17:55:59.940800 1864984 torch_npu/csrc/core/npu/NPUCachingAllocator.cpp:1380] [rank:0] NPU out of memory. Tried to allocate 30.31 GiB (NPU 0; 61.27 GiB total capacity; 56.37 GiB already allocated; 56.37 GiB current active; 1.39 GiB free; 58.65 GiB reserved in total by PyTorch).If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+E1125 17:56:01.059979 1864989 torch_npu/csrc/core/npu/NPUCachingAllocator.cpp:1380] [rank:5] NPU out of memory. Tried to allocate 30.31 GiB (NPU 5; 61.28 GiB total capacity; 56.37 GiB already allocated; 56.37 GiB current active; 1.66 GiB free; 58.65 GiB reserved in total by PyTorch).If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+
+=====================================================================================================================================
+/home/tangzizhao/workspace/blog-pin-memory/model/Qwen3.5-4B activation-offload benchmark
+=====================================================================================================================================
+    seq  mode                mbs  gas  nproc  lce      z2   ms/global     tok/s  tok/s/gpu   CPU RSS dGB  CUDA peak dGB   CUDA max GB
+-------------------------------------------------------------------------------------------------------------------------------------
+  32768  hf_offload            1    1  OOM
+=====================================================================================================================================
+
+RAW: [{"mode": "hf_offload", "seqlen": 32768, "mbs": 1, "gas": 1, "model_name": "/home/tangzizhao/workspace/blog-pin-memory/model/Qwen3.5-4B", "fused_ce": false, "sum_loss": false, "zero2": true, "zero3": false, "zero_stage": 2, "zero2_offload": false, "nproc": 8, "opt_pin_memory": true, "act_pin_memory": true, "tiled_mlp_shards": 0, "tiled_rematerialize_shards": 0, "tiled_fwd": false, "packed_seq": false, "pack_lens": [], "packed_tiled_remat_shards": 0, "packed_tiled_remat_budget": 0, "seq_chain_budget": 0, "gc_reentrant": false, "autoep_size": 0, "autoep_preset": "auto", "cpu_optimizer": "GPU_AdamW", "device": "npu:0", "total_gb": 61.3, "ok": false, "error": "OOM"}]

@@ -1,7 +1,6 @@
 # Blog table scripts — Ascend 910B (`*_npu`)
 
-These scripts are the NPU counterparts of the recipes ruwase's benchmark README
-uses. The names follow the benchmark workload names with an `_npu` suffix;
+These scripts are the NPU counterparts of the recipes in the benchmark README. The names follow the benchmark workload names with an `_npu` suffix;
 shared helpers live in `npu_bench/`.
 
 All scripts are run from `benchmarks/cpu_offload` as `npu_bench/<script>`. They resolve `python` and `deepspeed`
@@ -66,12 +65,12 @@ Exact single-device parameters:
 - **Saved, Qwen3**: 12K, CPU Adam, DeepSpeed launcher `--include localhost:15
   --bind_cores_to_rank --bind_core_list=0-39 --no_local_rank` (`OMP_NUM_THREADS=40`),
   native pin, manifest
-  `results_blog/ascend_910b3/multi_final_2026-11-25/Qwen34B_12288_manifest.json`,
+  `results_blog/ascend_910b/Qwen34B_12288_manifest.json`,
   10 steps / 1 warmup; measured 7.034 -> 5.814 s (1.21×), 40.90 GB reserved peak.
 - **Saved, Qwen3.5**: 12K, CPU Adam, DeepSpeed launcher `--include localhost:15
   --bind_cores_to_rank --bind_core_list=0-39 --no_local_rank` (`OMP_NUM_THREADS=40`),
   native pin, manifest
-  `results_blog/ascend_910b3/multi_final_2026-11-25/Qwen354B_12288_manifest_cal.json`,
+  `results_blog/ascend_910b/Qwen354B_12288_manifest_cal.json`,
   10 steps / 1 warmup; measured 8.514 -> 7.133 s (1.19×), 61.32 GB reserved peak.
 
 ## Multi-device table (8 Ascend NPU dies)

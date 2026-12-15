@@ -1,0 +1,83 @@
+{
+  "source": "controlled 4 KiB H2D check, 2026-12-11, Phy-ID 15, node-0 binding, host buffer written and H2D verified",
+  "runs": [
+    {
+      "page_mode": "4k",
+      "arm": "pageable",
+      "rep": "1",
+      "size_mib": 256,
+      "iters": 800,
+      "event_h2d_gbps": 18.99,
+      "wall_h2d_gbps": 19.09,
+      "verify_ok": true,
+      "thp_fraction": 0.0,
+      "device": "npu:0",
+      "visible": "15"
+    },
+    {
+      "page_mode": "4k",
+      "arm": "pageable",
+      "rep": "2",
+      "size_mib": 256,
+      "iters": 800,
+      "event_h2d_gbps": 21.63,
+      "wall_h2d_gbps": 21.65,
+      "verify_ok": true,
+      "thp_fraction": 0.0,
+      "device": "npu:0",
+      "visible": "15"
+    },
+    {
+      "page_mode": "4k",
+      "arm": "pageable",
+      "rep": "3",
+      "size_mib": 256,
+      "iters": 800,
+      "event_h2d_gbps": 21.96,
+      "wall_h2d_gbps": 22.02,
+      "verify_ok": true,
+      "thp_fraction": 0.0,
+      "device": "npu:0",
+      "visible": "15"
+    },
+    {
+      "page_mode": "4k",
+      "arm": "native-pin",
+      "rep": "1",
+      "size_mib": 256,
+      "iters": 4000,
+      "event_h2d_gbps": 116.64,
+      "wall_h2d_gbps": 116.69,
+      "verify_ok": true,
+      "thp_fraction": 0.0,
+      "device": "npu:0",
+      "visible": "15"
+    },
+    {
+      "page_mode": "4k",
+      "arm": "native-pin",
+      "rep": "2",
+      "size_mib": 256,
+      "iters": 4000,
+      "event_h2d_gbps": 116.67,
+      "wall_h2d_gbps": 116.85,
+      "verify_ok": true,
+      "thp_fraction": 0.0,
+      "device": "npu:0",
+      "visible": "15"
+    },
+    {
+      "page_mode": "4k",
+      "arm": "native-pin",
+      "rep": "3",
+      "size_mib": 256,
+      "iters": 4000,
+      "event_h2d_gbps": 116.66,
+      "wall_h2d_gbps": 116.7,
+      "verify_ok": true,
+      "thp_fraction": 0.0,
+      "device": "npu:0",
+      "visible": "15"
+    }
+  ]
+}
