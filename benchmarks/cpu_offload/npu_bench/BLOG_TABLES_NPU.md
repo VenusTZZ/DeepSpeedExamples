@@ -125,12 +125,15 @@ event and wall timing, and emits `COPYRESULT=` JSON. The wrapper runs
 `nbytes * iters / seconds / 1e9` (GB/s). At 4 KiB host pages, single-device
 median of 3 is pageable 28.31/27.97 -> native-pin 117.49/44.60 GB/s (H2D/D2H);
 eight-die median of 3 is pageable 11.39/11.30 -> native-pin 59.50/39.39 GB/s
-per die. The 2 MiB random-buffer checks (median of 3) are pageable 59.69/43.16
--> native 117.53/44.60 single and pageable 39.77/37.27 -> native 59.72/39.39
-per die for eight; the native-pinned buffer is a 4 KiB allocator, so those are
-a page-size sensitivity, not a same-page pin speedup. The earlier
-constant-buffer controlled 2 MiB record is archived as
-`single_2m_h2d_2026-12-11.json` with `buffer_mode: constant`.
+per die. The current 2 MiB random-buffer records (median of 3) are
+`results_blog/ascend_910b/copy/single_2m_random_seed0_2026-12-15.json` and
+`results_blog/ascend_910b/copy/eight_2m_random_seed0_2026-12-15.json`: pageable
+59.69/43.16 -> native 117.53/44.60 single and pageable 39.77/37.27 -> native
+59.72/39.39 per die for eight. The native-pinned buffer is a 4 KiB allocator,
+so those are a page-size sensitivity, not a same-page pin speedup. The earlier
+constant-buffer single-rep 2 MiB record is historical and stored under
+`results_blog/ascend_910b/copy/historical/single_2m_h2d_2026-12-11.json` with
+`buffer_mode: constant`.
 
 ## H200 rows
 

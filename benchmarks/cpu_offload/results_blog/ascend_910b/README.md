@@ -117,8 +117,9 @@ checkpoint bench emits `numerics_valid` and `loss` (an example raw log is in
   `eight_2m_random_seed0_2026-12-15.json` are the current records (random
   buffers, `SEED=0`, 3 fresh-process reps, 800/4000 iterations, event+wall
   timing, verified H2D/D2H, structured `COPYRESULT` values); their raw logs are
-  in `controlled_2026-12-15/`. `single_2m_h2d_2026-12-11.json` retains the
-  earlier constant-buffer controlled 2 MiB record (`buffer_mode: constant`,
-  1 rep).
+  in `controlled_2026-12-15/`. The published 2 MiB row uses the two current
+  `*_2m_random_seed0_2026-12-15.json` records. The earlier constant-buffer
+  single-rep 2 MiB record is historical and retained at
+  `copy/historical/single_2m_h2d_2026-12-11.json` (`buffer_mode: constant`).
 - `activation_numerics_example/`: one archived activation-checkpoint raw log
   showing the `loss` and `numerics_valid` fields for the same benchmark family.
