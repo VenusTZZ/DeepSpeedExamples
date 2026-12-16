@@ -28,6 +28,12 @@ if [ -z "$ASCEND_DS" ]; then
 fi
 ulimit -l unlimited 2>/dev/null || true
 
+# All Ascend blog rows use DeepSpeed's native pin backend with device registration.
+# Set these here so wrappers cannot silently fall back to Torch when the caller's
+# environment does not define them.
+export DS_PIN_MEMORY_BACKEND=native
+export DS_PIN_MEMORY_REGISTER_DEVICE=1
+
 # Local Ascend model directories (config + tokenizer; the benches use random
 # weights, matching the published rows).
 model_for_family() {

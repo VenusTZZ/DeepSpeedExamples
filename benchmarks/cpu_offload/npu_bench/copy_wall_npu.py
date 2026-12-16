@@ -20,17 +20,84 @@ buffer-mode knobs:
   WARMUP=20            warmup iterations per arm and direction
 
 The script prints human-readable lines and one `COPYRESULT=` JSON object per
-process. `npu_bench/h2d_d2h_npu.sh` runs three fresh processes by default
-(`REPEATS=3`), so the three-run median is produced by the public command.
+process, including backend/allocation metadata, ACL_HOST_REG_MAPPED registration
+status, DeepSpeed/DeepSpeedExamples commit SHAs, device name and software
+versions; mapped arms are marked invalid if registration was not observed.
+`npu_bench/h2d_d2h_npu.sh` runs three fresh processes by default (`REPEATS=3`),
+so the three-run median is produced by the public command.
 """
 import ctypes
 import json
 import mmap
 import os
+import platform
+import subprocess
 import time
 
 import torch
 from deepspeed.accelerator import get_accelerator
+
+
+def _run_text(command):
+    try:
+        return subprocess.check_output(command, stderr=subprocess.DEVNULL, text=True, timeout=10).strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def _git_commit(path):
+    return _run_text(["git", "-C", path, "rev-parse", "HEAD"])
+
+
+def _read_version_info(path, key="Version"):
+    try:
+        with open(path, encoding="utf-8") as handle:
+            for line in handle:
+                if line.startswith(key + "="):
+                    return line.split("=", 1)[1].strip()
+    except OSError:
+        pass
+    return None
+
+
+def _runtime_metadata():
+    import deepspeed
+    try:
+        import torch_npu
+        torch_npu_version = getattr(torch_npu, "__version__", None)
+    except Exception:
+        torch_npu_version = None
+    try:
+        from torch_npu.utils import get_cann_version
+        cann_version = get_cann_version()
+    except Exception:
+        cann_version = None
+    try:
+        device_name = torch.npu.get_device_name(torch.npu.current_device())
+    except Exception:
+        device_name = None
+    try:
+        soc_version = torch.npu.get_soc_version()
+    except Exception:
+        soc_version = None
+    ascend_root = os.path.dirname(os.environ.get("ASCEND_HOME_PATH", "/usr/local/Ascend/cann-9.1.0"))
+    return {
+        "deepspeed_version": getattr(deepspeed, "__version__", None),
+        "deepspeed_commit": _git_commit(os.path.dirname(os.path.abspath(deepspeed.__file__))),
+        "deepspeedexamples_commit": _git_commit(os.path.dirname(os.path.abspath(__file__))),
+        "torch_version": torch.__version__,
+        "torch_npu_version": torch_npu_version,
+        "cann_version": cann_version,
+        "driver_version": _read_version_info(os.path.join(ascend_root, "driver", "version.info")),
+        "firmware_version": _read_version_info(os.path.join(ascend_root, "firmware", "version.info")),
+        "device_name": device_name,
+        "soc_version": soc_version,
+        "python_version": platform.python_version(),
+        "platform": platform.platform(),
+        "DS_PIN_MEMORY_BACKEND": os.environ.get("DS_PIN_MEMORY_BACKEND"),
+        "DS_PIN_MEMORY_REGISTER_DEVICE": os.environ.get("DS_PIN_MEMORY_REGISTER_DEVICE"),
+        "PYTORCH_NPU_ALLOC_CONF": os.environ.get("PYTORCH_NPU_ALLOC_CONF"),
+    }
 
 MODE = os.environ.get("THP_MODE", "4k")
 BUFFER_MODE = os.environ.get("BUFFER_MODE", "random")
@@ -77,6 +144,77 @@ def barrier():
 n = SIZE_MIB * 1024 * 1024 // 4
 nbytes = SIZE_MIB * 1024 * 1024
 dev_t = torch.empty(n, dtype=torch.float32, device=dev)
+REGISTER_RESULTS = {}
+
+
+def _pin_metadata(arm, host):
+    backend_env = os.environ.get("DS_PIN_MEMORY_BACKEND", "torch").strip().lower()
+    register_env = os.environ.get("DS_PIN_MEMORY_REGISTER_DEVICE", "1").strip().lower()
+    register_requested = register_env not in ("0", "false", "no", "off")
+    if arm == "pageable":
+        return {
+            "pin_backend": "none",
+            "pin_implementation": "torch.empty (pageable)",
+            "acl_host_reg_mapped": None,
+            "valid": True,
+            "invalid_reason": None,
+        }
+    if arm == "torch-pin":
+        return {
+            "pin_backend": "torch",
+            "pin_implementation": "torch_npu CachingHostAllocator (pin_memory())",
+            "acl_host_reg_mapped": None,
+            "valid": True,
+            "invalid_reason": None,
+        }
+    if arm == "native-reg":
+        registered = bool(REGISTER_RESULTS.get(arm, False))
+        return {
+            "pin_backend": "native-reg",
+            "pin_implementation": "pageable buffer + direct register_host_memory (ACL_HOST_REG_MAPPED)",
+            "acl_host_reg_mapped": registered,
+            "valid": registered,
+            "invalid_reason": None if registered else "register_host_memory returned false",
+        }
+    # native-pin
+    if backend_env not in ("native", "aclrt", "aclrt_mapped"):
+        return {
+            "pin_backend": backend_env or "torch",
+            "pin_implementation": "torch_npu CachingHostAllocator (torch fallback)",
+            "acl_host_reg_mapped": None,
+            "valid": False,
+            "invalid_reason": "native-pin arm ran with non-native backend " + repr(backend_env or "torch"),
+        }
+    use_aclrt_fn = getattr(acc, "_use_aclrt_mapped_pin", None)
+    use_aclrt = bool(use_aclrt_fn()) if callable(use_aclrt_fn) else False
+    if use_aclrt:
+        implementation = "aclrtMallocHost + ACL_HOST_REG_MAPPED"
+    else:
+        implementation = "mlock/NativePinnedMemory + register_host_memory"
+    base = getattr(host, "ds_pin_base", host.data_ptr())
+    manager = getattr(acc, "_aclrt_pins", None)
+    if manager is None:
+        try:
+            from deepspeed.utils.pin_memory import get_active_native_pinned_memory
+            manager = get_active_native_pinned_memory()
+        except Exception:
+            manager = None
+    registered = None
+    if manager is not None:
+        registered = base in getattr(manager, "_device_registered", set())
+    if register_requested:
+        valid = registered is True
+        reason = None if valid else "ACL_HOST_REG_MAPPED registration was not observed"
+    else:
+        valid = True
+        reason = None
+    return {
+        "pin_backend": "native",
+        "pin_implementation": implementation,
+        "acl_host_reg_mapped": registered,
+        "valid": valid,
+        "invalid_reason": reason,
+    }
 
 
 def page_stats(t):
@@ -144,7 +282,7 @@ def alloc_host(arm, advice):
             h = acc._torch_pin_memory(template)
     init_buffer(h)
     if arm == "native-reg":
-        acc.register_host_memory(h.data_ptr(), nbytes)
+        REGISTER_RESULTS[arm] = bool(acc.register_host_memory(h.data_ptr(), nbytes))
     return h
 
 
@@ -198,6 +336,7 @@ for arm in ARMS:
     host = alloc_host(arm, advice)
     hosts[arm] = host
     stats[arm] = page_stats(host)
+    stats[arm].update(_pin_metadata(arm, host))
     stats[arm]["init_ok"] = bool(torch.equal(host, expected))
     stats[arm]["h2d_verify_ok"] = verify_h2d(host, expected, sink)
     stats[arm]["d2h_verify_ok"] = verify_d2h(host, expected)
@@ -208,6 +347,32 @@ for name, host in hosts.items():
     emit("MODE %s %s kpage=%dkB mmu=%dkB anon_huge=%.4f" % (
         MODE, name, s["kpage_kb"], s["mmu_kb"], s["thp_fraction"]))
 barrier()
+
+runtime_metadata = _runtime_metadata()
+base_payload = {
+    "page_mode": MODE,
+    "buffer_mode": BUFFER_MODE,
+    "seed": SEED if BUFFER_MODE == "random" else None,
+    "size_mib": SIZE_MIB,
+    "nbytes": nbytes,
+    "warmup": WARMUP,
+    "rep": REP,
+    "device": dev,
+    "visible": os.environ.get("ASCEND_RT_VISIBLE_DEVICES"),
+    "rank": int(os.environ.get("RANK", "0")),
+    "local_rank": int(os.environ.get("LOCAL_RANK", "0")),
+    "runtime": runtime_metadata,
+}
+invalid = {arm: stats[arm].get("invalid_reason") for arm in ARMS if not stats[arm].get("valid", True)}
+if invalid:
+    payload = dict(base_payload)
+    payload.update({
+        "valid": False,
+        "invalid_reason": "; ".join(f"{arm}: {reason}" for arm, reason in invalid.items()),
+        "arms": {arm: stats[arm] for arm in ARMS},
+    })
+    emit("COPYRESULT=" + json.dumps(payload, sort_keys=True))
+    raise RuntimeError("copy experiment invalid: " + payload["invalid_reason"])
 
 results = {}
 for arm in ARMS:
@@ -229,18 +394,9 @@ for arm in ARMS:
     emit("d2h %s %.2f GB/s wall %.2f GB/s event" % (
         arm, d2h["wall_gbps"], d2h["event_gbps"]))
 
-payload = {
-    "page_mode": MODE,
-    "buffer_mode": BUFFER_MODE,
-    "seed": SEED if BUFFER_MODE == "random" else None,
-    "size_mib": SIZE_MIB,
-    "nbytes": nbytes,
-    "warmup": WARMUP,
-    "rep": REP,
-    "device": dev,
-    "visible": os.environ.get("ASCEND_RT_VISIBLE_DEVICES"),
-    "rank": int(os.environ.get("RANK", "0")),
-    "local_rank": int(os.environ.get("LOCAL_RANK", "0")),
+payload = dict(base_payload)
+payload.update({
+    "valid": all(results[arm].get("valid", True) for arm in ARMS),
     "arms": results,
-}
+})
 emit("COPYRESULT=" + json.dumps(payload, sort_keys=True))

@@ -56,12 +56,24 @@ once with `--discover-calib-seqs` and `--prepare-seqs` (see
 [`saved_activation_offload/README.md`](../../saved_activation_offload/README.md))
 and passed via `MANIFEST=<path>`.
 
-`copy_wall_npu.py` defaults to `BUFFER_MODE=random` (`h.normal_()`, CPU seed
-`SEED=0`), `ARMS=pageable,native-pin`, `ITERS_PAGEABLE=800`,
-`ITERS_PINNED=4000`, and `WARMUP=20`. It writes the allocated host buffers,
-verifies both H2D and D2H, records event and wall timing, and emits one
-`COPYRESULT=` JSON object per process. The wrapper runs three fresh processes
-by default (`REPEATS=3`). Rates use `nbytes * iters / seconds / 1e9` (GB/s).
+`_blog_env_npu.sh` explicitly exports `DS_PIN_MEMORY_BACKEND=native` and
+`DS_PIN_MEMORY_REGISTER_DEVICE=1` for all `*_npu.sh` wrappers, including
+`h2d_d2h_npu.sh`. `copy_wall_npu.py` defaults to `BUFFER_MODE=random`
+(`h.normal_()`, CPU seed `SEED=0`), `ARMS=pageable,native-pin`,
+`ITERS_PAGEABLE=800`, `ITERS_PINNED=4000`, and `WARMUP=20`. It writes the
+allocated host buffers, verifies both H2D and D2H, records event and wall
+timing, and emits one `COPYRESULT=` JSON object per process. New records include
+`runtime` (full DeepSpeed/DeepSpeedExamples commit SHAs, device/SoC name,
+torch/torch_npu/CANN/driver/firmware versions, pin backend env) and per-arm
+`pin_backend`, `pin_implementation`, `acl_host_reg_mapped`, and `valid`; mapped
+arms are marked invalid if `ACL_HOST_REG_MAPPED` registration was not observed.
+The wrapper runs three fresh processes by default (`REPEATS=3`). Rates use
+`nbytes * iters / seconds / 1e9` (GB/s).
+
+The committed `copy/*_2026-12-15.json` records predate the explicit wrapper
+exports and the provenance fields in `COPYRESULT`; their 117.49/44.60 GB/s
+single-die and 59.50/39.39 GB/s per-die values match the native MAPPED path and
+the PR #9317 retest (116.45/44.19 GB/s), not Torch's default 60.79/44.18 GB/s.
 
 ## Copy records
 

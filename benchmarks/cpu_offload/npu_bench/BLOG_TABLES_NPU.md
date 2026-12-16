@@ -6,7 +6,11 @@ shared helpers live in `npu_bench/`.
 All scripts are run from `benchmarks/cpu_offload` as `npu_bench/<script>`. They resolve `python` and `deepspeed`
 from the active Ascend conda environment (`PATH`); the model/results paths
 default to the repo layout. Override `ASCEND_PY`, `ASCEND_DS`,
-`ASCEND_PREFIX`, `MODEL_DIR` or `RESULTS_DIR` when needed.
+`ASCEND_PREFIX`, `MODEL_DIR` or `RESULTS_DIR` when needed. All wrappers source
+`_blog_env_npu.sh`, which explicitly exports `DS_PIN_MEMORY_BACKEND=native` and
+`DS_PIN_MEMORY_REGISTER_DEVICE=1`; the copy helper records these values,
+registration status, commit SHAs, device/software versions, and marks mapped
+runs invalid if registration was not observed.
 
 ```bash
 conda activate tzzcann          # or put its bin on PATH

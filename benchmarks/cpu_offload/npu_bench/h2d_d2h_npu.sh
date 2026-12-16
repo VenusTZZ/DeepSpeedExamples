@@ -12,6 +12,10 @@
 set -euo pipefail
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/_blog_env_npu.sh"
 
+# Explicit native MAPPED backend for the published copy rows.
+export DS_PIN_MEMORY_BACKEND=native
+export DS_PIN_MEMORY_REGISTER_DEVICE=1
+
 MODE="${MODE:-4k}"
 SCOPE="${SCOPE:-single}"
 SIZE_MIB="${SIZE_MIB:-256}"
